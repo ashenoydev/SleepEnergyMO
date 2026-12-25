@@ -72,13 +72,3 @@ pytest
 python3 main.py --config configs/experiment/feasibility.yaml --stage <stage>
 ```
 Available stages: `inspect`, `ingest`, `features`, `benchmark`, `energy`, `baselines`, `search`, `report`, `all`.
-
----
-
-## Roadmap (Stage 2)
-
-- [ ] Nested 5-fold subject-grouped cross-validation
-- [ ] Full NSGA-II multi-objective Pareto search across epoch, night-architecture, and energy objectives
-- [ ] Dynamic 3-tier sensing cascade with optical warm-up ($T_{\text{warm}}$) and SQI fallback
-- [ ] Cross-cohort validation on MESA & lightweight neural baseline comparison (TinySleepNet)
-- [ ] Physical current-probe energy calibration on ARM Cortex-M microcontrollers
