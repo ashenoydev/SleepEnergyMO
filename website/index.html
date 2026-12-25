@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SleepEnergyMO | M.Tech Stage-1 Project Report | VJTI Mumbai</title>
+
+  <!-- Tailwind CSS via CDN (Utility Foundation) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Clean Academic Fonts: Newsreader (Serif) & Inter (Sans) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Lucide Line Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- KaTeX for Standard Mathematical Typesetting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" 
+          onload="renderMathInElement(document.body);"></script>
+
+  <!-- Custom Academic Minimalist Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white text-slate-900 min-h-screen">
+
+  <!-- ========================================================================
+       TOP ACADEMIC MASTHEAD & NAVIGATION
+       ======================================================================== -->
+  <header class="academic-header sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <div class="flex items-center gap-3">
+        <img src="assets/vjti_logo.png" alt="VJTI Logo" class="h-10 w-auto object-contain">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif font-semibold text-lg text-slate-900 tracking-tight">SleepEnergyMO</span>
+            <span class="academic-tag academic-tag-accent">M.Tech Stage-1 Report</span>
+          </div>
+          <p class="text-xs text-slate-500 font-sans">
+            Dept. of Computer Science & Engineering, VJTI Mumbai | Guide: Dr. Sandip T. Shingade
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="openPresentationBtn" class="btn-academic btn-academic-dark text-xs">
+          <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+          <span>Slide Deck (12 Slides)</span>
+        </button>
+        <a href="#architecture" class="btn-academic text-xs text-blue-900 border-blue-200 bg-blue-50/50">
+          <span>System Architecture</span>
+        </a>
+        <a href="#results" class="btn-academic text-xs hidden sm:inline-flex">
+          <span>Table 5.1 Benchmarks</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Minimal Sticky Sub-nav -->
+    <nav class="border-t border-slate-200/80 bg-white/95 overflow-x-auto text-xs py-1.5 px-4 scrollbar-none">
+      <div class="max-w-6xl mx-auto flex items-center gap-1 min-w-max">
+        <a href="#overview" class="nav-anchor active">Overview</a>
+        <a href="#architecture" class="nav-anchor font-semibold text-blue-950">System Architecture</a>
+        <a href="#sensors" class="nav-anchor">Sensors</a>
+        <a href="#audit" class="nav-anchor">DREAMT Audit</a>
+        <a href="#registry" class="nav-anchor">Feature Registry</a>
+        <a href="#energy" class="nav-anchor">Energy Model</a>
+        <a href="#formulation" class="nav-anchor">Formulation</a>
+        <a href="#results" class="nav-anchor">Results</a>
+        <a href="#roadmap" class="nav-anchor">Stage 2 Roadmap</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       MAIN ACADEMIC ARTICLE CONTAINER
+       ======================================================================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 pb-24">
+
+    <!-- ARTICLE HEADER / TITLE BLOCK -->
+    <div class="mb-12 border-b border-slate-200 pb-10">
+      <div class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-2">
+        M.Tech Dissertation Stage-1 Project Report & Presentation
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-semibold text-slate-900 leading-tight mb-6">
+        Energy-Aware Multi-Objective Feature Selection for Wearable-Based Sleep Architecture and Quality Prediction
+      </h1>
+      
+      <!-- Metadata Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
+        <div>
+          <span class="block text-slate-400 font-mono text-[10px] uppercase">Candidate</span>
+          <strong class="text-slate-900 font-medium">Adithya Shenoy</strong>
+          <span class="block text-slate-500">M.Tech Computer Engineering</span>
+        </div>
+        <div>
+          <span class="block text-slate-400 font-mono text-[10px] uppercase">Project Guide</span>
+          <strong class="text-slate-900 font-medium">Dr. Sandip T. Shingade</strong>
+          <span class="block text-slate-500">Associate Professor, VJTI Mumbai</span>
+        </div>
+        <div>
+          <span class="block text-slate-400 font-mono text-[10px] uppercase">Dissertation Scope</span>
+          <span class="academic-tag academic-tag-accent">Stage 1: Formulation & Baselines</span>
+          <span class="block text-slate-500 mt-0.5">NSGA-II search & hardware calibration scheduled for Stage 2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         SECTION 1: OVERVIEW & THE WEARABLE SLEEP TRILEMMA
+         ======================================================================== -->
+    <section id="overview" class="mb-16">
+      <div class="mb-6">
+        <h2 class="text-2xl font-serif font-semibold text-slate-900 mb-2">1. Research Motivation & Problem Definition</h2>
+        <p class="text-slate-700 leading-relaxed">
+          Consumer wearables monitor physiological signals during sleep, including photoplethysmography (PPG), accelerometry (ACC), electrodermal activity (EDA), and skin temperature. While machine learning classifiers can infer sleep stages and clinical quality indicators, continuously operating optical LEDs and running digital filtering rapidly depletes device battery life.
+        </p>
+      </div>
+
+      <!-- Core Research Question Pull-box -->
+      <div class="surface-box mb-8 border-l-4 border-l-slate-900">
+        <div class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-1">Central Research Question</div>
+        <p class="font-serif italic text-lg text-slate-900 leading-snug">
+          “Can we predict sleep architecture reasonably well using fewer, carefully selected features and less estimated energy, without sacrificing clinically important whole-night sleep measurements?”
+        </p>
+      </div>
+
+      <!-- The Trilemma Minimalist 3-Box Representation -->
+      <div class="mb-8">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-3 font-mono">The Wearable Sleep Trilemma</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+          <div class="paper-card">
+            <span class="text-xs font-mono text-slate-400 block mb-1">Objective 1</span>
+            <h4 class="font-serif font-semibold text-base text-slate-900 mb-2">Prediction Quality</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Epoch-level agreement across Wake, NREM, and REM stages. Evaluated with chance-corrected Cohen's kappa (\(\kappa\)) to resist 50% N2 class dominance.
+            </p>
+          </div>
+
+          <div class="paper-card">
+            <span class="text-xs font-mono text-slate-400 block mb-1">Objective 2</span>
+            <h4 class="font-serif font-semibold text-base text-slate-900 mb-2">Clinical Utility</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Accuracy of whole-night sleep architecture parameters: Total Sleep Time (TST), Sleep Efficiency (SE), WASO, SOL, REM%, and N3%.
+            </p>
+          </div>
+
+          <div class="paper-card">
+            <span class="text-xs font-mono text-slate-400 block mb-1">Objective 3</span>
+            <h4 class="font-serif font-semibold text-base text-slate-900 mb-2">Energy Efficiency</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Analytical estimation of acquisition and digital signal processing costs, charging shared sensor hardware and preprocessing nodes once per active group.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Objective Disconnect Note -->
+      <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded border border-slate-200">
+        <strong>The Objective Disconnect:</strong> Epoch-level staging agreement does not necessarily correlate with whole-night clinical accuracy. A model can misclassify individual 30-second transitions while preserving total sleep duration; conversely, a model with higher kappa may severely underestimate sleep efficiency. Multi-objective optimization is therefore essential.
+      </p>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ========================================================================
+         SECTION 2: SYSTEM ARCHITECTURE & EXPERIMENTAL RESEARCH PIPELINE
+         ======================================================================== -->
+    <section id="architecture" class="mb-16">
+      <div class="mb-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-serif font-semibold text-slate-900 mb-2">2. System Architecture & Experimental Pipeline</h2>
+          <span class="academic-tag academic-tag-accent">Core Methodology</span>
+        </div>
+        <p class="text-slate-700 leading-relaxed">
+          The SleepEnergyMO framework integrates multi-modal telemetry ingestion, rigorous quality control, a group-structured hardware dependency graph, and a leakage-safe multi-objective evaluation engine.
+        </p>
+      </div>
+
+      <!-- Architecture Diagram (assets/adaptive_pipeline.jpg) -->
+      <div class="paper-card mb-8 p-3 sm:p-5">
+        <div class="mb-3 flex items-center justify-between">
+          <div>
+            <h3 class="font-serif font-semibold text-slate-900 text-sm">Figure 1: Adaptive Multi-Modal Sleep Monitoring Pipeline</h3>
+            <p class="text-xs text-slate-500 font-sans">Nine-step end-to-end framework spanning multi-modal wearable input, group-structured energy modeling, and Stage-2 optimization.</p>
+          </div>
+          <span class="academic-tag font-mono text-[10px]">Full Pipeline Architecture</span>
+        </div>
+        
+        <div class="border border-slate-200 rounded overflow-hidden bg-white shadow-sm">
+          <img src="assets/adaptive_pipeline.jpg" alt="Adaptive Multi-Modal Sleep Monitoring Pipeline" class="w-full h-auto object-contain">
+        </div>
+        
+        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+          <strong>Dissertation Scope Demarcation:</strong> Steps 1–5 constitute the completed Stage-1 research foundation (Empatica E4 telemetry, data preprocessing, 40-feature registry, group-structured energy DAG, and LightGBM baseline benchmarking). Steps 6–9 outline the planned Stage-2 dissertation contributions (NSGA-II Pareto optimization, adaptive sensing cascade, external validation on MESA, and physical ARM Cortex-M current calibration).
+        </div>
+      </div>
+
+      <!-- 5 Architecture Stages Detailed Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+        
+        <div class="surface-box p-3">
+          <span class="text-[10px] font-mono text-slate-400 block uppercase">Stage 1</span>
+          <strong class="font-serif text-slate-900 text-sm block mb-1">Data Ingestion</strong>
+          <p class="text-slate-600 text-[11px] leading-relaxed">
+            Empatica E4 multi-sensor recordings (PPG @ 64Hz, ACC @ 32Hz, EDA @ 4Hz, TEMP @ 4Hz) synchronized with concurrent PSG ground truth scored in 30s epochs.
+          </p>
+        </div>
+
+        <div class="surface-box p-3">
+          <span class="text-[10px] font-mono text-slate-400 block uppercase">Stage 2</span>
+          <strong class="font-serif text-slate-900 text-sm block mb-1">QC & Harmony</strong>
+          <p class="text-slate-600 text-[11px] leading-relaxed">
+            Purging 25,751 pre-sleep preparation epochs (24.3%); retaining 80,147 valid nocturnal epochs; strict NaN retention policy with explicit validity masks.
+          </p>
+        </div>
+
+        <div class="surface-box p-3">
+          <span class="text-[10px] font-mono text-slate-400 block uppercase">Stage 3</span>
+          <strong class="font-serif text-slate-900 text-sm block mb-1">Feature Registry</strong>
+          <p class="text-slate-600 text-[11px] leading-relaxed">
+            Unified 40-feature registry (20 PPG, 12 ACC, 4 EDA, 3 TEMP, 1 Cross-Modal) with operation complexity mapping and collinear redundancy audit.
+          </p>
+        </div>
+
+        <div class="surface-box p-3">
+          <span class="text-[10px] font-mono text-slate-400 block uppercase">Stage 4</span>
+          <strong class="font-serif text-slate-900 text-sm block mb-1">Structured Cost</strong>
+          <p class="text-slate-600 text-[11px] leading-relaxed">
+            Hardware dependency DAG charging optical front-ends, FIR bandpass filtering, systolic peak detection, and IBI cleaning <strong>once per active group</strong>.
+          </p>
+        </div>
+
+        <div class="surface-box p-3">
+          <span class="text-[10px] font-mono text-slate-400 block uppercase">Stage 5</span>
+          <strong class="font-serif text-slate-900 text-sm block mb-1">Multi-Objectives</strong>
+          <p class="text-slate-600 text-[11px] leading-relaxed">
+            Tri-objective evaluation engine: \(O_1\) (Staging Loss: \(1-\kappa\)), \(O_2\) (Clinical Architecture Error), and \(O_3\) (Analytical Night Energy).
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ========================================================================
+         SECTION 3: WEARABLE SENSORS & PHYSICAL CONSTRAINTS
+         ======================================================================== -->
+    <section id="sensors" class="mb-16">
+      <div class="mb-6">
+        <h2 class="text-2xl font-serif font-semibold text-slate-900 mb-2">3. Sensor Modalities & Physical Constraints</h2>
+        <p class="text-slate-700 leading-relaxed">
+          The pipeline evaluates physiological time series recorded using the Empatica E4 wristband alongside reference polysomnography (PSG).
+        </p>
+      </div>
+
+      <!-- Sensor Summary Table -->
+      <div class="overflow-x-auto mb-6">
+        <table class="academic-table">
+          <thead>
+            <tr>
+              <th>Signal Modality</th>
+              <th>Hardware Description</th>
+              <th class="num-col">Sampling Rate</th>
+              <th class="num-col">Relative Power</th>
+              <th>Physiological Measurement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-medium text-slate-900">PPG / BVP</td>
+              <td>Green LEDs (525 nm) + Photodiode Front-End</td>
+              <td class="num-col">64 Hz</td>
+              <td class="num-col text-slate-900 font-mono font-medium">50× (1.00 ref)</td>
+              <td>Pulse rate, beat intervals (IBI), heart rate variability (HRV), autonomic tone.</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">ACC</td>
+              <td>Tri-Axial MEMS Accelerometer (±2g range)</td>
+              <td class="num-col">32 Hz</td>
+              <td class="num-col text-slate-900 font-mono font-medium">10× (0.15 ref)</td>
+              <td>Gross motor activity, ENMO, zero-crossings, posture changes, tilt pitch/roll.</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">EDA / GSR</td>
+              <td>Ag/AgCl contact electrodes, constant current</td>
+              <td class="num-col">4 Hz</td>
+              <td class="num-col text-slate-900 font-mono font-medium">5× (0.30 ref)</td>
+              <td>Tonic skin conductance level (SCL) drift and phasic micro-arousal SCR peaks.</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">TEMP</td>
+              <td>Calibrated thermistor (0.02 °C resolution)</td>
+              <td class="num-col">4 Hz</td>
+              <td class="num-col text-slate-900 font-mono font-medium">5× (0.05 ref)</td>
+              <td>Peripheral skin temperature, nocturnal vasodilation and warming trends.</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">CROSS-MODAL</td>
+              <td>Synchronized ACC and BVP time series</td>
+              <td class="num-col">30 s epoch</td>
+              <td class="num-col text-slate-900 font-mono font-medium">Marginal (5×)</td>
+              <td>Pearson correlation between ACC magnitude and BVP envelope (motion artifact proxy).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Physical Constraints Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="surface-box">
+          <strong class="text-slate-900 block mb-1 font-serif text-sm">PPG Optical Warm-Up (10–15 s)</strong>
+          <span class="text-slate-600">
+            Optical front-ends require signal stabilization upon activation. Initial samples immediately following wake-up cannot be treated as valid interval measurements.
+          </span>
+        </div>
+        <div class="surface-box">
+          <strong class="text-slate-900 block mb-1 font-serif text-sm">Minimum Dwell Time (~5 min)</strong>
+          <span class="text-slate-600">
+            Once activated, sensor states must remain active for a minimum duration to avoid rapid switching ("chattering") and associated hardware transition penalties.
+          </span>
+        </div>
+        <div class="surface-box">
+          <strong class="text-slate-900 block mb-1 font-serif text-sm">SQI Fallback State</strong>
+          <span class="text-slate-600">
+            When motion artifacts degrade optical pulse quality (SNR &lt; 0.0 dB or &lt;3 detected systolic peaks), inference reverts to accelerometer-only features.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ========================================================================
+         SECTION 4: DREAMT DATASET AUDIT & QUALITY CONTROL
+         ======================================================================== -->
+    <section id="audit" class="mb-16">
+      <div class="mb-6">
+        <h2 class="text-2xl font-serif font-semibold text-slate-900 mb-2">4. DREAMT Cohort Audit & Quality Control</h2>
+        <p class="text-slate-700 leading-relaxed">
+          The research uses the open-access DREAMT dataset (PhysioNet). Quality control verified cohort integrity, identified excluded participants, removed pre-sleep preparation epochs, and established rigorous data-validity protocols.
+        </p>
+      </div>
+
+      <!-- Cohort Funnel Ledger -->
+      <div class="surface-box mb-8 font-mono text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+          <div>
+            <span class="text-slate-400 block text-[10px] uppercase">Cohort Analyzed</span>
+            <span class="text-lg font-bold text-slate-900">100 Subjects</span>
+            <span class="text-[10px] text-slate-500 block">S002–S103 (S001, S041, S060 excluded upstream)</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[10px] uppercase">Total Epochs</span>
+            <span class="text-lg font-bold text-slate-900">105,960</span>
+            <span class="text-[10px] text-slate-500 block">Raw 30-second recordings</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[10px] uppercase">Preparation Epochs (P)</span>
+            <span class="text-lg font-bold text-slate-900">25,751 (24.30%)</span>
+            <span class="text-[10px] text-slate-500 block">Contiguous pre-lights-off periods purged</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[10px] uppercase">Valid Sleep Epochs</span>
+            <span class="text-lg font-bold text-slate-900">80,147 (75.70%)</span>
+            <span class="text-[10px] text-slate-500 block">Includes 20,126 post-lights-off Wake epochs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Class Distribution & Chart -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-8">
+        
+        <div class="md:col-span-5">
+          <div class="h-56 relative">
+            <canvas id="classDistributionCanvas"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center mt-2 font-mono">
+            Figure 2: Distribution of valid sleep epochs across scored stages.
+          </p>
+        </div>
+
+        <div class="md:col-span-7">
+          <table class="academic-table text-xs">
+            <thead>
+              <tr>
+                <th>Sleep Stage</th>
+                <th class="num-col">Epoch Count</th>
+                <th class="num-col">Proportion</th>
+                <th>Clinical Interpretation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-medium text-slate-900">Wake (0)</td>
+                <td class="num-col">20,126</td>
+                <td class="num-col">25.11%</td>
+                <td>Genuine nocturnal awakenings post-lights-off.</td>
+              </tr>
+              <tr>
+                <td class="font-medium text-slate-900">N1 (1)</td>
+                <td class="num-col">8,832</td>
+                <td class="num-col">11.02%</td>
+                <td>Light transitional sleep; combined into NREM for 3-class staging.</td>
+              </tr>
+              <tr class="font-semibold text-slate-900 bg-slate-50">
+                <td>N2 (2)</td>
+                <td class="num-col">40,077</td>
+                <td class="num-col">50.01%</td>
+                <td>Dominant sleep stage (half of entire valid dataset).</td>
+              </tr>
+              <tr class="text-slate-600">
+                <td>N3 (3)</td>
+                <td class="num-col">2,704</td>
+                <td class="num-col">3.37%</td>
+                <td>Slow-wave deep sleep; severe minority (only 34 subjects have ≥10 epochs).</td>
+              </tr>
+              <tr>
+                <td class="font-medium text-slate-900">REM (4)</td>
+                <td class="num-col">8,408</td>
+                <td class="num-col">10.49%</td>
+                <td>Rapid eye movement sleep with phasic autonomic variability.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="mt-3 p-3 bg-slate-50 rounded border border-slate-200 text-xs text-slate-600">
+            <strong>A Priori Formulation Decision:</strong> Because only 34 of 100 participants exhibit \(\ge 10\) epochs of deep sleep (N3), the primary evaluation task was formulated <em>a priori</em> as 3-class staging (Wake, NREM [N1+N2+N3], REM) to prevent partition instability in subject-grouped cross-validation.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- QC Principles & Dynamics -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs mb-6">
+        <div class="surface-box">
+          <strong class="text-slate-900 block mb-1 font-serif text-sm">No-Silent-Imputation</strong>
+          <span class="text-slate-600">
+            Undefined values are preserved as <code class="font-mono text-[11px]">NaN</code> with explicit boolean validity masks (<code class="font-mono text-[11px]">sqi_valid_ppg</code>). LightGBM routes missing values natively without zero-filling artifacts.
+          </span>
+        </div>
+        <div class="surface-box">
+          <strong class="text-slate-900 block mb-1 font-serif text-sm">IBI Cleaning Filter</strong>
+          <span class="text-slate-600">
+            Intervals outside [300 ms, 2,000 ms] and jump deviations &gt;50% of the median are rejected. The cohort mean removal rate was 4.61%.
+          </span>
+        </div>
+        <div class="surface-box">
+          <strong class="text-slate-900 block mb-1 font-serif text-sm">Signal Quality Index</strong>
+          <span class="text-slate-600">
+            Only 19 valid sleep epochs (0.024%) exhibited cardiac SNR &lt; 0.0 dB or &lt;3 detected systolic peaks, confirming that 99.98% of epochs were numerically evaluable.
+          </span>
+        </div>
+      </div>
+
+      <!-- Stage Dynamics Table -->
+      <div class="overflow-x-auto">
+        <table class="academic-table text-xs">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th class="num-col">Mean HR (bpm)</th>
+              <th class="num-col">Mean RMSSD (ms)</th>
+              <th class="num-col">Mean Temp (°C)</th>
+              <th>Physiological Dynamic Observation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-medium text-slate-900">Wake</td>
+              <td class="num-col">74.6</td>
+              <td class="num-col">152.4</td>
+              <td class="num-col">33.49</td>
+              <td>Highest mean heart rate; elevated RMSSD influenced by wrist motion peak jitter.</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">N1</td>
+              <td class="num-col">70.0</td>
+              <td class="num-col">144.4</td>
+              <td class="num-col">33.89</td>
+              <td>Transitional cardiac deceleration; progressive peripheral vasodilation.</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">N2</td>
+              <td class="num-col">68.5</td>
+              <td class="num-col">109.3</td>
+              <td class="num-col">33.97</td>
+              <td>Stable parasympathetic dominance; highest mean skin temperature.</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">N3</td>
+              <td class="num-col font-semibold">64.1</td>
+              <td class="num-col font-semibold">99.8</td>
+              <td class="num-col">33.77</td>
+              <td>Lowest cohort heart rate; intense slow-wave parasympathetic tone.</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">REM</td>
+              <td class="num-col">68.5</td>
+              <td class="num-col">103.3</td>
+              <td class="num-col">33.96</td>
+              <td>Autonomic instability with transient phasic surges and variable pulse intervals.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ========================================================================
+         SECTION 5: 40-FEATURE REGISTRY & REDUNDANCY ANALYSIS
+         ======================================================================== -->
+    <section id="registry" class="mb-16">
+      <div class="mb-6">
+        <h2 class="text-2xl font-serif font-semibold text-slate-900 mb-2">5. Feature Registry & Collinear Redundancy Analysis</h2>
+        <p class="text-slate-700 leading-relaxed">
+          The registry defines 40 engineered features across five families. Every feature is mapped to its sensor front-end, preprocessing nodes, and computational operational complexity.
+        </p>
+      </div>
+
+      <!-- Collinear Redundancy Callout Box -->
+      <div class="surface-box mb-6 border-l-4 border-l-amber-600 bg-amber-50/40">
+        <div class="text-xs font-mono uppercase tracking-wider text-amber-800 font-semibold mb-1">Collinear Redundancy Findings</div>
+        <div class="text-xs text-slate-700 space-y-1">
+          <p>
+            • <strong>Mathematical Identity:</strong> <code class="font-mono text-slate-900">ppg_rmssd</code> and <code class="font-mono text-slate-900">ppg_sd1</code> exhibit \(|r| = 1.000\). By definition, \(SD1 = \sqrt{0.5 \cdot RMSSD^2}\). Computing both wastes ~6,000 operations per epoch without adding predictive variance.
+          </p>
+          <p>
+            • <strong>Near-Collinear Dispersion:</strong> <code class="font-mono text-slate-900">ppg_ibi_std</code> and <code class="font-mono text-slate-900">ppg_sd2</code> exhibit \(|r| = 0.9608\). Feature selection eliminates redundant duplicate computation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter Controls & Search -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-category="all" class="feature-filter-btn academic-tag academic-tag-accent cursor-pointer">All (40)</button>
+          <button data-category="ppg" class="feature-filter-btn academic-tag cursor-pointer">PPG (20)</button>
+          <button data-category="acc" class="feature-filter-btn academic-tag cursor-pointer">ACC (12)</button>
+          <button data-category="eda" class="feature-filter-btn academic-tag cursor-pointer">EDA (4)</button>
+          <button data-category="temp" class="feature-filter-btn academic-tag cursor-pointer">TEMP (3)</button>
+          <button data-category="cross" class="feature-filter-btn academic-tag cursor-pointer">CROSS (1)</button>
+        </div>
+        <input type="text" id="featureSearchInput" placeholder="Filter features..." class="academic-input w-48 text-xs">
+      </div>
+
+      <!-- Feature Grid Container -->
+      <div id="featureGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ========================================================================
+         SECTION 6: GROUP-STRUCTURED ANALYTICAL ENERGY MODEL
+         ======================================================================== -->
+    <section id="energy" class="mb-16">
+      <div class="mb-6">
+        <h2 class="text-2xl font-serif font-semibold text-slate-900 mb-2">6. Group-Structured Analytical Energy Model</h2>
+        <p class="text-slate-700 leading-relaxed">
+          Physical wearable devices share analog front-ends and digital filtering stages. Independent additive pricing charges shared operations redundantly; our group-structured model evaluates execution dependencies over a Directed Acyclic Graph (DAG).
+        </p>
+      </div>
+
+      <!-- Mathematical Formulation Comparison -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div class="surface-box">
+          <span class="text-xs font-mono text-slate-500 uppercase block mb-1">Traditional Naive Additive Cost</span>
+          <div class="academic-math my-2">
+            \[ E_{\text{naive}}(S) = \sum_{f_i \in S} c_i \]
+          </div>
+          <p class="text-xs text-slate-600">
+            Charges sensor acquisition and filtering independently for each selected feature, misrepresenting actual microcontroller power consumption.
+          </p>
+        </div>
+
+        <div class="surface-box">
+          <span class="text-xs font-mono text-slate-500 uppercase block mb-1">Proposed Group-Structured Cost</span>
+          <div class="academic-math my-2">
+            \[ E_{\text{group}}(S) = E_{\text{sensor}} + E_{\text{shared}} + \sum_{f_i \in S} c_{\text{marginal}}(f_i) \]
+          </div>
+          <p class="text-xs text-slate-600">
+            Charges active sensor front-ends, FIR bandpass filtering, and systolic peak detection <strong>once per active group</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dependency Weights Table -->
+      <div class="overflow-x-auto mb-6">
+        <table class="academic-table text-xs">
+          <thead>
+            <tr>
+              <th>Component / Stage</th>
+              <th>Description & Sharing Rule</th>
+              <th class="num-col">Relative Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-medium text-slate-900">PPG Optical Acquisition</td>
+              <td>Optical LED current and analog front-end; charged once if any PPG feature is active.</td>
+              <td class="num-col font-mono">50.0</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">ACC Acquisition</td>
+              <td>Tri-axial MEMS sensing; charged once if any accelerometer feature is active.</td>
+              <td class="num-col font-mono">10.0</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">EDA / TEMP Acquisition</td>
+              <td>Low-power contact impedance and thermistor sensing.</td>
+              <td class="num-col font-mono">5.0</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">FIR Bandpass Filtering</td>
+              <td>Shared digital filtering node; charged once per active sensor modality.</td>
+              <td class="num-col font-mono">15.0</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">Systolic Peak Detection</td>
+              <td>Arterial pulse wave peak detection; shared by all interval variability features.</td>
+              <td class="num-col font-mono">20.0</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">FFT Spectral Analysis</td>
+              <td>Fast Fourier Transform power density; shared by spectral features.</td>
+              <td class="num-col font-mono">15.0</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">Marginal Feature Compute</td>
+              <td>Arithmetic calculation of individual descriptive statistics (mean, std, max).</td>
+              <td class="num-col font-mono">1.0–2.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Energy Simulator -->
+      <div class="surface-box">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-serif font-semibold text-slate-900 text-sm">Interactive Shared Cost Demonstration</h4>
+          <span class="academic-tag">Analytical Relative Units</span>
+        </div>
+        <p class="text-xs text-slate-600 mb-4">
+          Toggle active sensor groups and processing routines to observe how the group-structured model charges common nodes once versus redundant naive addition.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs mb-4">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="calc_ppg" checked class="rounded border-slate-300">
+            <span>PPG Front-End (50×)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="calc_acc" checked class="rounded border-slate-300">
+            <span>ACC Front-End (10×)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="calc_eda" class="rounded border-slate-300">
+            <span>EDA Front-End (5×)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="calc_temp" class="rounded border-slate-300">
+            <span>TEMP Front-End (5×)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="calc_fft" checked class="rounded border-slate-300">
+            <span>FFT Spectral (15×)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="calc_sampen" class="rounded border-slate-300">
+            <span>Sample Entropy (8×)</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 p-3 bg-white rounded border border-slate-200 text-xs font-mono">
+          <div>
+            <span class="text-slate-400 block text-[10px] uppercase">Active Features</span>
+            <span id="calcActiveFeatures" class="font-bold text-slate-900 text-sm">18</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[10px] uppercase">Naive Additive</span>
+            <span id="calcNaiveEnergy" class="font-bold text-slate-600 text-sm">1450.0</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[10px] uppercase">Group Cost</span>
+            <span id="calcGroupEnergy" class="font-bold text-slate-900 text-sm">147.0</span>
+            <span id="calcSavingsPercent" class="academic-tag academic-tag-success ml-2">89.9% shared</span>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-400 mt-2 font-mono">
+          * Disclaimer: Weights represent analytical modeling ratios. Physical microcontroller calibration is planned for Stage 2.
+        </p>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ========================================================================
+         SECTION 7: TRI-OBJECTIVE PROBLEM FORMULATION
+         ======================================================================== -->
+    <section id="formulation" class="mb-16">
+      <div class="mb-6">
+        <h2 class="text-2xl font-serif font-semibold text-slate-900 mb-2">7. Problem Formulation & Pareto Optimization</h2>
+        <p class="text-slate-700 leading-relaxed">
+          The task is formalized as a tri-objective combinatorial optimization problem over the feature subset space \(S \subseteq F = \{f_1, \ldots, f_{40}\}\).
+        </p>
+      </div>
+
+      <!-- Formal Equation -->
+      <div class="academic-math mb-6">
+        \[ \min_{S \subseteq F} \Big[\; O_1(S), \; O_2(S), \; O_3(S) \;\Big] \]
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs mb-6">
+        <div class="surface-box">
+          <strong class="font-serif font-semibold text-slate-900 text-sm block mb-1">\(O_1(S)\): Staging Loss</strong>
+          <div class="font-mono text-slate-700 my-1">\(O_1(S) = 1 - \kappa(S)\)</div>
+          <p class="text-slate-600">
+            Minimizes chance-corrected classification error. Cohen's kappa (\(\kappa\)) compensates for the 50% prevalence of stage N2.
+          </p>
+        </div>
+
+        <div class="surface-box">
+          <strong class="font-serif font-semibold text-slate-900 text-sm block mb-1">\(O_2(S)\): Clinical Error</strong>
+          <div class="font-mono text-slate-700 my-1">\(O_2(S) = \frac{1}{6}\sum_{j=1}^6 \frac{|\hat{y}_j - y_j|}{\sigma_j}\)</div>
+          <p class="text-slate-600">
+            Normalized composite error across six whole-night targets: TST, SE, SOL, WASO, REM%, and N3%.
+          </p>
+        </div>
+
+        <div class="surface-box">
+          <strong class="font-serif font-semibold text-slate-900 text-sm block mb-1">\(O_3(S)\): Group Energy</strong>
+          <div class="font-mono text-slate-700 my-1">\(O_3(S) = E_{\text{night}}(S)\)</div>
+          <p class="text-slate-600">
+            Estimated night-level analytical energy based on active sensors, shared filtering, and marginal feature extraction.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pareto Dominance Definition Table -->
+      <div class="surface-box text-xs">
+        <h4 class="font-serif font-semibold text-slate-900 mb-2">Pareto Dominance Principle</h4>
+        <p class="text-slate-600 mb-3">
+          A solution \(S_A\) dominates \(S_B\) if \(S_A\) is at least as good as \(S_B\) on all three objectives, and strictly superior on at least one. Non-dominated solutions form the Pareto-optimal frontier.
+        </p>
+        <table class="academic-table text-xs">
+          <thead>
+            <tr>
+              <th>Candidate Solution</th>
+              <th class="num-col">Staging Loss \(O_1\)</th>
+              <th class="num-col">Clinical Error \(O_2\)</th>
+              <th class="num-col">Energy \(O_3\)</th>
+              <th>Pareto Classification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-medium text-slate-900">Candidate A</td>
+              <td class="num-col">0.8369 (Low)</td>
+              <td class="num-col">0.45 (Medium)</td>
+              <td class="num-col">140.16 (High)</td>
+              <td>Non-dominated (Retained)</td>
+            </tr>
+            <tr>
+              <td class="font-medium text-slate-900">Candidate B</td>
+              <td class="num-col">0.9083 (Medium)</td>
+              <td class="num-col">0.15 (Low)</td>
+              <td class="num-col">28.00 (Low)</td>
+              <td>Non-dominated (Retained)</td>
+            </tr>
+            <tr class="text-slate-400 bg-slate-50">
+              <td>Candidate C</td>
+              <td class="num-col">0.9500 (High)</td>
+              <td class="num-col">0.75 (High)</td>
+              <td class="num-col">70.40 (Medium)</td>
+              <td>Dominated by B (Discarded)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ========================================================================
+         SECTION 8: EMPIRICAL BENCHMARK RESULTS (TABLE 5.1)
+         ======================================================================== -->
+    <section id="results" class="mb-16">
+      <div class="mb-6">
+        <h2 class="text-2xl font-serif font-semibold text-slate-900 mb-2">8. Baseline Benchmark Results (Table 5.1)</h2>
+        <p class="text-slate-700 leading-relaxed">
+          Evaluation of 16 baseline configurations on a single outer fold under subject-grouped validation. Click any column header to sort.
+        </p>
+      </div>
+
+      <!-- Four Key Academic Findings Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6 text-xs">
+        
+        <div class="surface-box">
+          <span class="text-slate-400 block font-mono text-[10px] uppercase">Full Feature Set</span>
+          <strong class="font-serif text-sm text-slate-900 block mt-0.5">High Cost & Negative Kappa</strong>
+          <div class="font-mono text-slate-900 font-semibold mt-1">κ = −0.0117 | Energy: 281.76</div>
+          <p class="text-slate-500 mt-1">
+            Consumes maximum energy while yielding negative agreement and 97.8 min TST error due to collinear redundancy.
+          </p>
+        </div>
+
+        <div class="surface-box bg-slate-50 border-slate-300">
+          <span class="text-slate-500 block font-mono text-[10px] uppercase font-semibold">mRMR 10% Budget Tier</span>
+          <strong class="font-serif text-sm text-slate-900 block mt-0.5">Lowest Clinical TST Error</strong>
+          <div class="font-mono text-slate-900 font-semibold mt-1">31.5 min TST | 4 Features</div>
+          <p class="text-slate-600 mt-1">
+            Reduces TST error by <strong>67.8%</strong> vs Full Set at 28.00 relative energy (~90% energy savings).
+          </p>
+        </div>
+
+        <div class="surface-box">
+          <span class="text-slate-400 block font-mono text-[10px] uppercase">Random 25% Budget Tier</span>
+          <strong class="font-serif text-sm text-slate-900 block mt-0.5">Highest Staging Agreement</strong>
+          <div class="font-mono text-slate-900 font-semibold mt-1">κ = 0.1631 | 2 Features</div>
+          <p class="text-slate-500 mt-1">
+            Achieves highest chance-corrected agreement with 68.48 energy. TST MAE: 60.2 min.
+          </p>
+        </div>
+
+        <div class="surface-box">
+          <span class="text-slate-400 block font-mono text-[10px] uppercase">mRMR 50% Budget Tier</span>
+          <strong class="font-serif text-sm text-slate-900 block mt-0.5">Highest Macro-F1 Score</strong>
+          <div class="font-mono text-slate-900 font-semibold mt-1">Macro-F1 = 0.4028 | 23 Feats</div>
+          <p class="text-slate-500 mt-1">
+            Highest class-balanced F1 score across all 16 methods at 140.16 relative energy.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Table Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-1">
+          <span class="text-xs text-slate-400 mr-1 font-mono">Filter:</span>
+          <button data-tier="all" class="table-filter-btn academic-tag academic-tag-accent cursor-pointer">All (16)</button>
+          <button data-tier="10%" class="table-filter-btn academic-tag cursor-pointer">10% Tier</button>
+          <button data-tier="25%" class="table-filter-btn academic-tag cursor-pointer">25% Tier</button>
+          <button data-tier="50%" class="table-filter-btn academic-tag cursor-pointer">50% Tier</button>
+          <button data-tier="75%" class="table-filter-btn academic-tag cursor-pointer">75% Tier</button>
+        </div>
+        <span class="text-[11px] font-mono text-slate-500">
+          Energy: Analytical relative units (not physical mJ)
+        </span>
+      </div>
+
+      <!-- Table 5.1 -->
+      <div class="overflow-x-auto mb-8">
+        <table class="academic-table text-xs">
+          <thead>
+            <tr>
+              <th class="sortable-th cursor-pointer" data-col="name">Method / Budget Tier ⇕</th>
+              <th class="sortable-th num-col cursor-pointer" data-col="energy">Mean Energy ⇕</th>
+              <th class="sortable-th num-col cursor-pointer" data-col="features">Active Feats ⇕</th>
+              <th class="sortable-th num-col cursor-pointer" data-col="kappa">Cohen's Kappa (κ) ⇕</th>
+              <th class="sortable-th num-col cursor-pointer" data-col="macroF1">Macro-F1 ⇕</th>
+              <th class="sortable-th num-col cursor-pointer" data-col="tstMae">TST MAE (min) ⇕</th>
+              <th class="sortable-th num-col cursor-pointer" data-col="seMae">SE MAE (%) ⇕</th>
+              <th class="sortable-th num-col cursor-pointer" data-col="wasoMae">WASO MAE (min) ⇕</th>
+            </tr>
+          </thead>
+          <tbody id="benchmarkTableBody">
+            <!-- Rendered dynamically by app.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empirical Pareto Trade-off Image (energy_tradeoff.png) -->
+      <div class="paper-card mb-8 p-3 sm:p-5">
+        <div class="mb-3 flex items-center justify-between">
+          <div>
+            <h3 class="font-serif font-semibold text-slate-900 text-sm">Figure 3: Energy vs. Staging Agreement (Cohen's Kappa) Across Feature Selectors</h3>
+            <p class="text-xs text-slate-500 font-sans">Empirical Pareto envelope showing redundancy collapse for the 40-feature configuration.</p>
+          </div>
+          <span class="academic-tag font-mono text-[10px]">Empirical Envelope</span>
+        </div>
+
+        <div class="border border-slate-200 rounded overflow-hidden bg-white shadow-sm">
+          <img src="assets/energy_tradeoff.png" alt="Energy vs Staging Agreement Across Feature Selectors" class="w-full h-auto object-contain">
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+          <strong>Key Finding:</strong> mRMR 10% (4 features, 28.0 energy units) achieves \(\kappa = 0.0917\) and cuts TST error to 31.5 min. Adding further features past the 50% budget induces collinear overfitting and collapses staging agreement into negative territory.
+        </div>
+      </div>
+
+      <!-- Interactive Charts Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        
+        <div class="paper-card">
+          <h4 class="font-serif font-semibold text-slate-900 text-sm mb-1">Figure 4: Energy vs. Cohen's Kappa Scatter Plot</h4>
+          <p class="text-xs text-slate-500 mb-3">Analytical relative energy versus chance-corrected staging agreement.</p>
+          <div class="h-64">
+            <canvas id="paretoCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="paper-card">
+          <h4 class="font-serif font-semibold text-slate-900 text-sm mb-1">Figure 5: Total Sleep Time Mean Absolute Error</h4>
+          <p class="text-xs text-slate-500 mb-3">Night-level TST error in minutes (lower is better).</p>
+          <div class="h-64">
+            <canvas id="tstBarCanvas"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Radar Comparison & Artifact Figure -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        
+        <div class="md:col-span-6 paper-card">
+          <h4 class="font-serif font-semibold text-slate-900 text-sm mb-1">Figure 6: Multi-Objective Trade-off Comparison</h4>
+          <p class="text-xs text-slate-500 mb-3">Normalized metrics across 5 dimensions (outer boundary is optimal).</p>
+          <div class="h-64">
+            <canvas id="radarCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 paper-card">
+          <h4 class="font-serif font-semibold text-slate-900 text-sm mb-1">Figure 7: Cohort Sensitivity Analysis Artifact</h4>
+          <p class="text-xs text-slate-500 mb-2">Sensitivity analysis plot from the Stage-1 dissertation documentation.</p>
+          <div class="border border-slate-200 rounded overflow-hidden bg-white">
+            <img src="assets/fig5_sensitivity.png" alt="Figure 7 Sensitivity Analysis" class="w-full h-auto">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- ========================================================================
+         SECTION 9: STAGE 2 DISSERTATION ROADMAP
+         ======================================================================== -->
+    <section id="roadmap" class="mb-16">
+      <div class="mb-6">
+        <h2 class="text-2xl font-serif font-semibold text-slate-900 mb-2">9. Stage 2 Dissertation Roadmap</h2>
+        <p class="text-slate-700 leading-relaxed">
+          The Stage 1 report establishes the data audit, energy graph, and baseline proof-of-concept. Complete evolutionary search, dynamic cascading, and physical current measurements are scheduled for Stage 2.
+        </p>
+      </div>
+
+      <!-- Gantt Chart Image (gantt-chart.png) -->
+      <div class="paper-card mb-6 p-3 sm:p-5">
+        <div class="mb-3 flex items-center justify-between">
+          <h3 class="font-serif font-semibold text-slate-900 text-sm">Figure 8: Stage-2 Work Plan & Milestone Gantt Chart</h3>
+          <span class="academic-tag font-mono text-[10px]">Months 1–5 Timeline</span>
+        </div>
+        <div class="border border-slate-200 rounded overflow-hidden bg-white shadow-sm">
+          <img src="assets/gantt-chart.png" alt="Stage 2 Work Plan Gantt Chart" class="w-full h-auto object-contain">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL: ACADEMIC PRESENTATION SLIDE DECK (12 SLIDES)
+       ======================================================================== -->
+  <div id="presentationModal" class="slide-modal">
+    
+    <!-- Slide Header Bar -->
+    <div class="py-2.5 px-6 border-b border-slate-200 bg-white flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/vjti_logo.png" alt="VJTI" class="h-6 w-auto">
+        <span class="font-serif font-semibold text-slate-900 text-sm">SleepEnergyMO Slide Presentation</span>
+        <span class="text-xs text-slate-400 font-mono">M.Tech Stage-1 Defense</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="toggleNotesBtn" class="btn-academic text-xs py-1 px-2.5">
+          <span>Speaker Notes</span>
+        </button>
+        <span id="slideCounter" class="text-xs font-mono text-slate-900 font-semibold px-2 py-0.5 bg-slate-100 rounded">
+          1 / 12
+        </span>
+        <button id="closePresentationBtn" class="btn-academic text-xs py-1 px-2">
+          ✕ Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Slide Paper Canvas -->
+    <div class="flex-1 overflow-y-auto p-6 sm:p-12 flex flex-col justify-between bg-slate-50">
+      
+      <div class="slide-paper my-auto">
+        <div class="mb-4 pb-3 border-b border-slate-200">
+          <h2 id="slideTitle" class="text-xl sm:text-2xl font-serif font-semibold text-slate-900 mb-1"></h2>
+          <p id="slideSubtitle" class="text-xs sm:text-sm text-slate-500 font-sans"></p>
+        </div>
+
+        <div id="slideBody">
+          <!-- Slide Content Injected by app.js -->
+        </div>
+
+        <!-- Speaker Notes -->
+        <div id="slideSpeakerNotes" class="mt-6 p-3 bg-amber-50 rounded border border-amber-200 text-xs text-amber-900 hidden font-sans">
+          <strong>Oral Defense Talking Point:</strong>
+          <span id="speakerNotesText" class="block mt-0.5 text-slate-700 leading-relaxed"></span>
+        </div>
+      </div>
+
+      <!-- Slide Nav Bar -->
+      <div class="py-4 flex items-center justify-between max-w-3xl w-full mx-auto text-xs">
+        <button id="prevSlideBtn" class="btn-academic">
+          <span>← Previous</span>
+        </button>
+
+        <span class="text-slate-400 font-mono text-[11px] hidden sm:inline">
+          Use Keyboard [←] and [→] or [Space] | [Esc] to exit
+        </span>
+
+        <button id="nextSlideBtn" class="btn-academic btn-academic-dark">
+          <span>Next →</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Firebase App & Analytics SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs6GCoQvCZvQ5Ah92_conyh_-crmIbS1k",
+      authDomain: "project-8788c.firebaseapp.com",
+      projectId: "project-8788c",
+      storageBucket: "project-8788c.firebasestorage.app",
+      messagingSenderId: "821741372433",
+      appId: "1:821741372433:web:6b25a44c58c6b23ceb9db0",
+      measurementId: "G-3692MS37MM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
+</body>
+</html>

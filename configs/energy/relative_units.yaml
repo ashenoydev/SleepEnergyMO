@@ -1,0 +1,50 @@
+# Energy cost model: RELATIVE UNITS, NOT mJ
+# All values are ASSUMPTION and must be stamped as such.
+# Source: none (placeholder ratios). Will need device datasheets for absolute values.
+
+evidence_tier: ANALYTICAL_ESTIMATE
+unit_system: RELATIVE
+stamp: "RELATIVE UNITS, NOT mJ"
+
+# Sensor power (relative units per hour of sensing)
+sensors:
+  PPG:  # BVP / photoplethysmography
+    power_relative: 1.0  # ASSUMPTION: reference sensor
+    note: "Baseline reference. Typical wearable PPG."
+  ACC:  # 3-axis accelerometer
+    power_relative: 0.15  # ASSUMPTION: accelerometers are much cheaper than optical
+    note: "MEMS accelerometer, very low power relative to PPG."
+  EDA:  # electrodermal activity
+    power_relative: 0.3  # ASSUMPTION
+    note: "Galvanic skin response sensor."
+  TEMP:  # skin temperature
+    power_relative: 0.05  # ASSUMPTION
+    note: "Thermistor, minimal power."
+
+# Preprocessing node costs (relative units, charged once per sensor group)
+preprocessing:
+  bandpass_filter:
+    cost_relative: 0.01  # ASSUMPTION
+    shared: true  # charged once per sensor
+  resampling:
+    cost_relative: 0.005  # ASSUMPTION
+    shared: true
+  peak_detection:
+    cost_relative: 0.05  # ASSUMPTION
+    shared: true
+    applies_to: [PPG]
+  activity_count:
+    cost_relative: 0.02  # ASSUMPTION
+    shared: true
+    applies_to: [ACC]
+
+# Per-feature compute costs (relative units per epoch)
+feature_compute:
+  time_domain: 0.001  # ASSUMPTION: mean, std, etc.
+  frequency_domain: 0.01  # ASSUMPTION: FFT-based features
+  nonlinear: 0.02  # ASSUMPTION: entropy, complexity
+  cross_sensor: 0.005  # ASSUMPTION: cross-correlation etc.
+
+# Inference cost
+inference:
+  lightgbm_per_epoch: 0.001  # ASSUMPTION: very fast inference

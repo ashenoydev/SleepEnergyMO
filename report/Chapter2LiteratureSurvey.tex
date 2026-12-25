@@ -1,0 +1,66 @@
+% Chapter 2: Literature Survey
+
+\chapter{Literature Survey}\label{chap2}
+
+\section{Wearable Sleep Staging Methodologies}
+Automated sleep staging from wearable sensors has progressed from actigraphy to multi-modal physiological modeling. Early actigraphy utilized movement counts to discriminate sleep from wakefulness based on motor quiescence, but failed to detect motionless wakefulness or separate NREM light, deep N3, and REM sleep. Modern approaches combine movement with cardiac autonomic measures derived from photoplethysmography (PPG). Song et al. \cite{song2023ai} developed an AI-driven sleep staging framework utilizing actigraphy and coarse heart rate across MESA, MrOS, and Apple Watch cohorts, validating total sleep duration without addressing feature energy constraints. Walch et al. \cite{walch2019sleep} demonstrated that combining consumer PPG and accelerometry significantly improves REM detection against polysomnography, though their model assumed continuous dual-sensor acquisition. 
+
+Addressing computational cost, Fonseca et al. \cite{fonseca2023computationally} presented an efficient clinical sleep staging algorithm operating on PPG-derived inter-beat intervals and accelerometry, demonstrating the burden of extracting high-dimensional Heart Rate Variability (HRV) metrics on embedded hardware. Autonomic cardiac modulation across sleep stages was established by Beattie et al. \cite{beattie2017estimation}, who confirmed that parasympathetic tone increases during deep slow-wave N3 sleep (elevated RMSSD and High-Frequency power), whereas REM exhibits sympathetic surges. In a comprehensive review, Zhai et al. \cite{zhai2020sleep} noted that commercial wearables reliably discriminate gross sleep-wake states but struggle with minority stages (N3 and REM) due to subtle transitions and high inter-subject variability.
+
+\section{Energy-Aware Computing and Dynamic Sensing}
+Embedded wearables require aggressive power management because optical PPG LEDs and continuous signal filtering dominate battery consumption. Foundational principles of power-aware feature selection were introduced by Min et al. \cite{min2014power}, who formulated feature computation costs alongside relevance in sensor networks using integer programming. In human activity recognition, Rudzitis et al. \cite{energy2020activity} utilized multi-objective optimization to establish Pareto trade-offs between recognition accuracy and battery consumption. Similarly, Gong et al. \cite{tradeoff2018wearable} demonstrated system-level trade-offs in wearable motion sensors by optimizing sampling rates and operating modes.
+
+Complementary to feature selection, Edouard et al. \cite{edouard2021neural} designed memory-efficient neural networks for sleep classification on microcontrollers, focusing on inference RAM rather than upstream analog sensing and filtering. Gordon et al. \cite{activity2019wearable} proposed dynamic sensor selection using group-lasso duty-cycling, activating sensors during high uncertainty. However, their policy was tailored for daytime activity and omitted nocturnal optical constraints, such as PPG optical warm-up stabilization latency and signal degradation from sleep posture shifts.
+
+\section{Reliability and Benchmark Datasets}
+Evaluating wearable sleep literature, Birrer et al. \cite{birrer2024evaluating} identified pervasive methodological weaknesses: random epoch cross-validation leaking subject baselines, omission of chance-corrected Cohen's kappa, lack of night-level clinical metrics (TST, SE, WASO), and silent zero-imputation of corrupted signals. To foster reproducible research, Wang et al. \cite{wang2024dreamt} released the \textbf{DREAMT} dataset on PhysioNet \cite{goldberger2000physiobank}, providing synchronized multi-modal wearable signals (PPG, ACC, EDA, TEMP) from 100 clinical patients with concurrent gold-standard PSG scoring. DREAMT serves as the primary benchmark for this research.
+
+\section{Literature Review Matrix}
+Table~\ref{tab:litmatrix} synthesizes the 12 shortlisted research papers, summarizing their methodology, strengths, and specific gaps addressed by this project.
+
+\begingroup
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.05\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.31\linewidth}}
+\caption{Comprehensive literature survey matrix.}\label{tab:litmatrix}\\
+\toprule
+\textbf{No.} & \textbf{Paper / Source} & \textbf{Core Methodology \& Strengths} & \textbf{Addressed Gap in This Project} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{No.} & \textbf{Paper / Source} & \textbf{Core Methodology \& Strengths} & \textbf{Addressed Gap in This Project} \\
+\midrule
+\endhead
+1 & Song et al. (2023) \cite{song2023ai} & AI sleep staging from actigraphy and coarse HR across MESA/MrOS; evaluates TST duration. & Operates on fixed raw inputs without feature/sensor selection under group-structured energy models. \\
+\midrule
+2 & Fonseca et al. (2023) \cite{fonseca2023computationally} & Efficient 4-class staging using PPG IBI and ACC; independent clinical hold-out validation. & Prunes model end-to-end but does not optimize interpretable sensor subsets or shared preprocessing nodes. \\
+\midrule
+3 & Walch et al. (2019) \cite{walch2019sleep} & Apple Watch raw ACC and PPG HR sleep prediction evaluated against PSG. & Evaluates fixed dual-channel sensing; lacks an energy-performance trade-off frontier or dynamic sensor tiering. \\
+\midrule
+4 & Birrer et al. (2024) \cite{birrer2024evaluating} & Systematic review in \textit{npj Digital Med.} exposing leakage, metric inconsistency, and reporting gaps. & Addresses reproducibility via explicit feature registries, subject-grouped splits, and zero silent imputation. \\
+\midrule
+5 & Beattie et al. (2017) \cite{beattie2017estimation} & Analysis of time, frequency, and non-linear HRV features for sleep stage discrimination. & Quantifies the marginal predictive benefit of expensive non-linear/frequency HRV features against energy costs. \\
+\midrule
+6 & Wang et al. (2024) \cite{wang2024dreamt} & Clinical dataset (DREAMT) on PhysioNet with PPG, ACC, EDA, TEMP, and PSG annotations. & Serves as the primary multi-modal benchmark for evaluating group-structured sensor and feature selection. \\
+\midrule
+7 & Zhai et al. (2020) \cite{zhai2020sleep} & Review of cardio-respiratory wearable staging; highlights difficulty of minority stages (N3/REM). & Jointly optimizes epoch classification with night-level sleep architecture metrics (REM\%, N3\%, WASO, SE). \\
+\midrule
+8 & Edouard et al. (2021) \cite{edouard2021neural} & Memory-efficient neural network for sleep classification on resource-constrained microcontrollers. & Focuses on inference memory rather than total system energy (sensing, filtering, feature calculation). \\
+\midrule
+9 & Min et al. (2014) \cite{min2014power} & Foundational power-aware feature selection using graph formulation and greedy search in sensor networks. & Establishes prior art; this project extends the concept with a sleep-specific multi-objective formulation. \\
+\midrule
+10 & Rudzitis et al. (2020) \cite{energy2020activity} & Multi-objective PSO for energy-efficient wearable human activity recognition (HAR). & Prior art in HAR; this project adapts multi-objective selection to nocturnal sleep architecture dynamics. \\
+\midrule
+11 & Gong et al. (2020) \cite{tradeoff2018wearable} & Power-performance optimization in wearable motion sensors optimizing sampling and modes. & Extends motion optimization to multi-modal physiological sensors, PPG optical warm-up, and SQI hysteresis. \\
+\midrule
+12 & Gordon et al. (2019) \cite{activity2019wearable} & Contextual dynamic sensor selection and group-lasso duty cycling for physiological monitoring. & Motivates adaptive sensing; this project addresses sleep stage uncertainty and physical optical warm-up. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Defensible Research Gap}
+While energy-aware feature selection and embedded compression exist in general ubiquitous computing, the defensible contribution of this project lies in three specific areas:
+\begin{enumerate}
+    \item \textbf{Sleep-Specific Multi-Objective Structure:} Formulates a joint multi-objective problem that balances epoch discriminability (Cohen's kappa), clinically validated night-level architecture error (TST, SE, WASO, REM\%, N3\%), and per-night energy consumption.
+    \item \textbf{Group-Structured Preprocessing Cost Graph:} Shared sensor acquisition (e.g., optical PPG front-end) and shared preprocessing operations (FIR filtering, systolic peak detection, IBI cleaning) are charged once when required by at least one active feature.
+    \item \textbf{Constrained Dynamic Sensing Cascade:} Formulates an uncertainty-driven sensing cascade constrained by optical warm-up latency ($10$--$15\text{ s}$), minimum dwell times ($5\text{ min}$) to prevent chattering, and Signal Quality Index fallback rules.
+\end{enumerate}

@@ -1,0 +1,38 @@
+% Chapter 1: Introduction
+
+\chapter{Introduction}\label{chap1}
+
+\section{Background}
+Sleep is a vital physiological process essential for cognitive functioning, metabolic homeostasis, emotional regulation, and cardiovascular health. Clinically, sleep is categorized into distinct stages codified by the American Academy of Sleep Medicine (AASM): wakefulness (Wake), non-rapid eye movement sleep (NREM: light stages N1 and N2, and slow-wave deep sleep N3), and rapid eye movement sleep (REM). The clinical gold standard for sleep evaluation is in-laboratory Polysomnography (PSG). While highly accurate, PSG is expensive, obtrusive, requires technician scoring, and alters natural sleep patterns. Consequently, PSG is impractical for continuous longitudinal monitoring.
+
+Over the past decade, consumer and clinical wearable devices (smartwatches, wristbands) have emerged as non-invasive alternatives. These devices integrate miniature sensors: Photoplethysmography (PPG) measuring microvascular blood volume and pulse rate variability, Triaxial Accelerometry (ACC) measuring macroscopic movement and posture, Electrodermal Activity (EDA) measuring sympathetic arousal, and Skin Temperature (TEMP) tracking circadian thermoregulation. Recent studies demonstrate that wearable signals can estimate sleep stages \cite{song2023ai, fonseca2023computationally, walch2019sleep}. However, wearable platforms operate under severe resource constraints: tiny batteries, microcontrollers operating at tens of megahertz, and limited memory. Continuous multi-modal acquisition, filtering, peak detection, and iterative feature computation drain batteries rapidly, often requiring recharging every 24 to 48 hours.
+
+\section{Motivation}
+Although energy-aware sensing has been explored in general wearable computing \cite{min2014power, energy2020activity, tradeoff2018wearable, activity2019wearable}, three unresolved challenges persist in wearable sleep staging:
+\begin{enumerate}
+    \item \textbf{Group-Structured Hardware Reality:} Standard feature selection assumes independent, additive feature costs. In physical wearables, multiple features share underlying sensors and preprocessing routines. For example, twenty pulse rate variability features share the optical PPG front-end, bandpass filtering, and peak detection. A realistic energy model must charge shared preprocessing once per active group rather than per feature.
+    \item \textbf{Epoch Accuracy vs. Night-Level Clinical Architecture:} Models typically optimize 30-second epoch accuracy. However, clinicians diagnose sleep based on whole-night metrics: Total Sleep Time (TST), Sleep Efficiency (SE), Wake After Sleep Onset (WASO), and deep N3/REM proportions. Optimizing solely for epoch accuracy often overlooks minority restorative stages, degrading clinical utility.
+    \item \textbf{Methodological Rigor and Leakage Prevention:} As highlighted by Birrer et al. \cite{birrer2024evaluating}, wearable sleep research frequently suffers from random epoch-level cross-validation that leaks subject baselines, silent zero-imputation of corrupt data, and unstandardized metric reporting. A defensible framework demands strict subject-independent validation.
+\end{enumerate}
+
+\section{Aim and Objectives}
+The central aim of this project is to design, implement, and validate an energy-aware, multi-objective feature selection framework for wearable-based sleep staging that balances predictive quality, clinical architecture fidelity, and operational energy consumption.
+
+The specific objectives are:
+\begin{enumerate}
+    \item \textbf{Multi-Objective Formulation:} Jointly minimize: (i) sleep-stage classification loss (Cohen's kappa), (ii) composite night-level sleep architecture error (TST, SE, WASO), and (iii) analytical per-night energy consumption.
+    \item \textbf{Group-Structured Energy Modeling:} Construct a formal dependency graph mapping derived features to shared preprocessing nodes (filtering, peak detection, interval cleaning) and physical sensor front-ends.
+    \item \textbf{Dataset Auditing and Feature Registry:} Curate the clinical DREAMT dataset across 100 participants, enforce strict no-silent-imputation rules, and establish a 40-feature registry across five sensor domains.
+    \item \textbf{Leakage-Safe Baseline Benchmarking:} Evaluate standard and cost-aware baseline selectors (mRMR, greedy) under subject-independent validation with zero data leakage.
+    \item \textbf{Pareto Optimization and Dynamic Cascading:} Implement NSGA-II evolutionary search and an adaptive multi-tier sensing cascade with physical optical warm-up and signal quality fallback guards.
+\end{enumerate}
+
+\section{Scope of the System}
+\subsection{Scope of the Current Work}
+The present study encompasses problem formulation, clinical DREAMT data ingestion and quality-control audit across 100 subjects (105,960 epochs), definition of the 40-feature registry, analytical group-structured energy modeling, and preliminary baseline benchmarking under subject-grouped validation.
+
+\subsection{Future Research Extensions}
+Full multi-objective NSGA-II evolutionary search, dynamic cascade execution with physical optical warm-up ($T_{\text{warm}}$), cross-cohort validation on MESA, and physical microcontroller current-measurement profiling are planned as future extensions.
+
+\section{Report Outline}
+The report is organized as follows: Chapter 2 reviews related literature and defines the research gap. Chapter 3 presents the problem formulation and objectives. Chapter 4 details the methodology, dataset, and feature registry. Chapter 5 discusses preliminary baseline results and energy trade-offs. Chapter 6 concludes the study and outlines the future work roadmap. Bibliographic citations are listed under References.

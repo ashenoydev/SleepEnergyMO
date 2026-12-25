@@ -1,0 +1,151 @@
+% Chapter 4: Methodology
+
+\chapter{Methodology and System Architecture}\label{chap4}
+
+\section{System Architecture and Research Pipeline}
+The proposed framework integrates multi-sensor signal ingestion, quality-control auditing, group-structured energy modeling, and leakage-safe benchmarking:
+\begin{enumerate}
+    \item \textbf{Data Ingestion \& QC Audit:} Multi-modal wearable time-series and polysomnography annotations are ingested from the clinical DREAMT cohort. Pre-sleep preparation intervals are systematically audited, and strict no-silent-imputation policies are enforced.
+    \item \textbf{Feature Engineering \& Dependency Graph:} A 40-feature registry is extracted across five sensor domains. Preprocessing dependencies are structured as a graph where common signal processing routines are shared across feature families.
+    \item \textbf{Structured Energy Accounting:} An analytical energy model evaluates power consumption based on active physical sensor front-ends, shared preprocessing execution, marginal feature extraction, and state transition penalties.
+    \item \textbf{Leakage-Safe Benchmarking:} Baseline feature selection algorithms are evaluated under strict subject-grouped stratified cross-validation, guaranteeing zero data leakage between folds.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{images/architecture_diagram.png}
+\caption{Adaptive multi-modal sleep monitoring pipeline and system architecture.}
+\label{fig:architecture}
+\end{figure}
+
+The overall system architecture and adaptive multi-modal sleep monitoring pipeline are depicted in Figure~\ref{fig:architecture}. The framework encompasses nine operational stages: wearable multi-modal sensor data ingestion (PPG, ACC, EDA, TEMP), signal synchronization and noise preprocessing, a 40-feature registry across five physiological domains, feature selection and group-structured energy modeling, class-weighted LightGBM modeling and dual-tier evaluation (epoch-level Cohen's kappa and macro-F1 alongside clinical sleep architecture metrics), NSGA-II multi-objective optimization, an adaptive multi-tier sensing cascade, whole-night sleep architecture generation, and embedded physical energy calibration on ARM Cortex-M hardware.
+
+\section{Dataset Description: DREAMT Multisensor Cohort}
+The empirical foundation of this project is the \textbf{DREAMT} dataset \cite{wang2024dreamt}, archived on PhysioNet \cite{goldberger2000physiobank}. DREAMT contains synchronized overnight recordings from clinical patients undergoing diagnostic polysomnography.
+
+\subsection{Wearable Hardware Instrumentation}
+Wearable signals were continuously recorded using the medical-grade \textbf{Empatica E4} wristband on the non-dominant wrist:
+\begin{itemize}
+    \item \textbf{Blood Volume Pulse (PPG / BVP):} Sampled at $64\text{ Hz}$ via dual green LEDs and a photodiode, capturing microvascular blood volume oscillations.
+    \item \textbf{Triaxial Accelerometry (ACC):} Sampled at $32\text{ Hz}$ ($\pm 2g$), measuring macroscopic bodily movement, limb jerks, and postural orientation.
+    \item \textbf{Electrodermal Activity (EDA):} Sampled at $4\text{ Hz}$ via ventral electrodes, measuring skin conductance from sympathetic sweat gland innervation.
+    \item \textbf{Skin Temperature (TEMP):} Sampled at $4\text{ Hz}$ with $0.02^\circ\text{C}$ resolution, capturing peripheral vasodilation and circadian temperature drop.
+\end{itemize}
+
+\subsection{PSG Ground-Truth and Cohort Inventory Audit}
+Concurrent PSG was recorded and scored by certified technologists in 30-second epochs according to AASM standards (Wake, N1, N2, N3, REM). While subject identifiers span \texttt{S001} to \texttt{S103}, our systematic audit confirmed that the official release contains exactly \textbf{100 participants} (identifiers \texttt{S001}, \texttt{S041}, and \texttt{S060} were intentionally excluded during upstream clinical curation).
+
+\section{Quality Control and Ingestion Auditing}
+The cohort comprises \textbf{105,960 thirty-second epochs} across 100 subjects. A rigorous quality-control audit was conducted to ensure clinical validity.
+
+\subsection{Preparation Stage ($P$) Analysis}
+In clinical PSG, recording begins while technicians calibrate sensors before extinguishing lights. In DREAMT, these intervals are scored as Preparation ($P$). Our audit confirmed that all 25,751 $P$ epochs ($24.30\%$ of total data) are strictly contiguous sequences beginning at epoch 0 and ending at lights-off. Excluding these preparation epochs leaves \textbf{80,147 valid nocturnal sleep epochs} ($75.60\%$) intact, while fully preserving genuine post-lights-off nocturnal wakefulness (20,126 epochs, $25.11\%$).
+
+\subsection{Sleep Stage Distribution and Class Imbalance}
+Table~\ref{tab:stagedist} details the distribution of sleep stages across the 80,147 valid sleep epochs.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Cohort sleep stage distribution across 100 subjects in DREAMT.}
+\label{tab:stagedist}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Sleep Stage} & \textbf{Total Epochs} & \textbf{Proportion} & \textbf{$\ge$ 10 Epochs} & \textbf{$\ge$ 30 Epochs} & \textbf{$\ge$ 100 Epochs} \\
+\midrule
+Wake (0) & 20,126 & 25.11\% & 99 / 100 & 98 / 100 & 75 / 100 \\
+N1 (1)   & 8,832  & 11.02\% & 100 / 100 & 89 / 100 & 35 / 100 \\
+N2 (2)   & 40,077 & 50.01\% & 100 / 100 & 100 / 100 & 98 / 100 \\
+N3 (3)   & 2,704  & 3.37\%  & 34 / 100  & 26 / 100  & 11 / 100 \\
+REM (4)  & 8,408  & 10.49\% & 86 / 100  & 80 / 100  & 38 / 100 \\
+\midrule
+\textbf{Total Valid} & \textbf{80,147} & \textbf{100.00\%} & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The distribution demonstrates severe minority class imbalance: slow-wave deep sleep (N3) represents only $3.37\%$ of epochs, with only 34 of 100 patients exhibiting $\ge 10$ epochs of N3 sleep. This imbalance highlights why chance-corrected Cohen's kappa is essential over raw classification accuracy.
+
+\subsection{Strict No-Silent-Imputation Policy and Low-SQI Audit}
+To eliminate spurious signals caused by zero-filling missing data, this project enforces strict data handling rules:
+\begin{itemize}
+    \item \textbf{NaN Retention:} Undefined values are strictly retained as \texttt{NaN} with explicit boolean validity masks, handled via native LightGBM branch routing.
+    \item \textbf{Signal Quality Index (SQI):} Signal-to-noise ratio was computed across the cardiac band ($0.5$--$3.5\text{ Hz}$) relative to high-frequency motion noise. Epochs with $\text{SNR} < 0.0\text{ dB}$ or $< 3$ systolic peaks cannot evaluate interval metrics and are marked \texttt{NaN}. Across the cohort, only 19 valid sleep epochs ($0.024\%$) fell below threshold, confirming $99.98\%$ true numerical validity.
+    \item \textbf{IBI Cleaning:} Detected peak intervals were cleaned using a $[300\text{ ms}, 2000\text{ ms}]$ physiological window with a $>50\%$ median jump rejection rule (cohort mean removal rate: $4.61\%$).
+\end{itemize}
+
+\subsection{Physiological Feature Dynamics Across Stages}
+Table~\ref{tab:stagedynamics} summarizes representative feature distributions across sleep stages. Heart rate progressively declines from Wake ($74.6\text{ bpm}$) to deep N3 sleep ($64.1\text{ bpm}$), reflecting parasympathetic bradycardia, while wakefulness exhibits elevated RMSSD due to residual motion-induced peak jitter in wrist optical monitoring.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Physiological feature distributions (Mean $\pm$ SD) across sleep stages.}
+\label{tab:stagedynamics}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Sleep Stage} & \textbf{Heart Rate (bpm)} & \textbf{RMSSD (ms)} & \textbf{ACC Mag ($g/64$)} & \textbf{Skin Temp ($^\circ$C)} \\
+\midrule
+Wake (0) & $74.6 \pm 17.4$ & $152.4 \pm 101.8$ & $64.3 \pm 1.2$ & $33.49 \pm 2.32$ \\
+N1 (1)   & $70.0 \pm 15.5$ & $144.4 \pm 110.7$ & $64.2 \pm 1.0$ & $33.89 \pm 2.20$ \\
+N2 (2)   & $68.5 \pm 15.5$ & $109.3 \pm 97.7$  & $64.2 \pm 1.1$ & $33.97 \pm 2.27$ \\
+N3 (3)   & $64.1 \pm 17.5$ & $99.8 \pm 93.3$   & $64.3 \pm 0.9$ & $33.77 \pm 2.62$ \\
+REM (4)  & $68.5 \pm 14.6$ & $103.3 \pm 89.0$  & $64.3 \pm 1.0$ & $33.96 \pm 2.34$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Feature Registry and Preprocessing Dependencies}
+The current feasibility registry defines \textbf{40 multi-modal features} across five modalities, detailed in Table~\ref{tab:featurecatalog}.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Unified 40-feature registry across sensor modalities in the DREAMT audit.}
+\label{tab:featurecatalog}
+\begin{tabular}{lcp{10.2cm}}
+\toprule
+\textbf{Modality} & \textbf{Count} & \textbf{Extracted Feature Families} \\
+\midrule
+\textbf{PPG (BVP)} & 20 & \textbf{Time Domain:} \texttt{ppg\_hr\_mean}, \texttt{ppg\_hr\_std}, \texttt{ppg\_ibi\_mean}, \texttt{ppg\_ibi\_std}, \texttt{ppg\_rmssd}, \texttt{ppg\_pnn50} \\
+                   &    & \textbf{Frequency Domain:} \texttt{ppg\_vlf\_power}, \texttt{ppg\_lf\_power}, \texttt{ppg\_hf\_power}, \texttt{ppg\_lf\_hf\_ratio} \\
+                   &    & \textbf{Nonlinear:} \texttt{ppg\_sd1}, \texttt{ppg\_sd2}, \texttt{ppg\_sd\_ratio}, \texttt{ppg\_sample\_entropy} \\
+                   &    & \textbf{Morphology:} \texttt{ppg\_perfusion\_index}, \texttt{ppg\_amplitude\_mean}, \texttt{ppg\_amplitude\_std} \\
+                   &    & \textbf{SQI:} \texttt{ppg\_snr}, \texttt{ppg\_skewness}, \texttt{ppg\_kurtosis} \\
+\midrule
+\textbf{ACC (3-Axis)} & 12 & \textbf{Magnitude:} \texttt{acc\_mag\_mean}, \texttt{acc\_mag\_std}, \texttt{acc\_mag\_max}, \texttt{acc\_mag\_mad}, \texttt{acc\_enmo\_mean} \\
+                      &    & \textbf{Activity \& Posture:} \texttt{acc\_activity\_count}, \texttt{acc\_zero\_crossings}, \texttt{acc\_pitch\_mean}, \texttt{acc\_roll\_mean}, \texttt{acc\_posture\_changes} \\
+                      &    & \textbf{Spectral:} \texttt{acc\_dominant\_freq}, \texttt{acc\_spectral\_entropy} \\
+\midrule
+\textbf{EDA}          & 4  & \texttt{eda\_mean}, \texttt{eda\_std}, \texttt{eda\_slope}, \texttt{eda\_scr\_peaks} \\
+\midrule
+\textbf{TEMP}         & 3  & \texttt{temp\_mean}, \texttt{temp\_std}, \texttt{temp\_slope} \\
+\midrule
+\textbf{CROSS}        & 1  & \texttt{cross\_acc\_bvp\_corr} (motion artifact correlation between ACC and BVP) \\
+\midrule
+\textbf{Total}        & \textbf{40} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A correlation audit identified collinear pairs ($|r| \ge 0.95$): \texttt{ppg\_rmssd} and \texttt{ppg\_sd1} ($|r| = 1.000$, mathematical identity), and \texttt{ppg\_ibi\_std} and \texttt{ppg\_sd2} ($|r| = 0.9608$). These pairs represent prime targets for pruning, as retaining duplicates doubles feature calculation without increasing predictive entropy.
+
+The feature extraction pipeline structures these features into a dependency graph. Derived features do not access raw data directly; they depend on intermediate routines—bandpass filtering, systolic peak detection, IBI cleaning, and spectral estimation. Shared routines are executed once when any dependent feature is active, and omitted when unneeded.
+
+\section{Group-Structured Analytical Energy Model}
+In this feasibility baseline, energy is evaluated in \textbf{analytical relative energy units} (stamped: \texttt{RELATIVE UNITS, NOT mJ}). Relative weights are assigned based on microcontroller cycles and sensor power ratios:
+\begin{itemize}
+    \item \textbf{Sensor Acquisition:} Low-power ACC consumes $\approx 10\times$ baseline relative units, optical PPG LEDs/AFEs consume $\approx 50\times$, and EDA/TEMP consume $\approx 5\times$ each.
+    \item \textbf{Shared Preprocessing:} FIR filtering ($\approx 15\times$), systolic peak detection ($\approx 20\times$), interval cleaning ($\approx 10\times$), and FFT computation ($\approx 15\times$) are charged once per active group.
+    \item \textbf{Marginal Feature Extraction:} Simple time-domain metrics add marginal cost ($\approx 1\times$--$2\times$), whereas non-linear metrics (Sample Entropy) incur higher computational cost ($\approx 8\times$).
+\end{itemize}
+
+\section{Evaluation Protocol and Dynamic Cascade Design}
+Validation safeguards enforce strict methodological rigor:
+\begin{enumerate}
+    \item \textbf{Subject-Grouped Stratified CV:} Partitions are formed strictly by grouping epochs by subject identifier with zero inter-subject overlap.
+    \item \textbf{Training-Only Transformations:} Normalization, imputation statistics, and feature selection are computed exclusively on training subjects and applied to test subjects.
+    \item \textbf{Input Assertions \& Classifier:} Input matrices are asserted to contain only the 40 registered features. Sleep staging utilizes LightGBM \cite{lightgbm2017} with balanced class weights.
+\end{enumerate}
+
+In subsequent work, Pareto-optimal feature subsets will be deployed within a dynamic sensing cascade: Tier 0 (ACC-Only, $E \approx 60$) monitors quiescent sleep; Tier 1 (ACC + Pulse, $E \approx 140$) and Tier 2 (Multi-Modal, $E \approx 280$) activate during ambiguous transitions, constrained by optical warm-up ($10$--$15\text{ s}$), minimum dwell time ($5\text{ min}$), and SQI fallback.

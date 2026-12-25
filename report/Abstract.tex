@@ -1,0 +1,13 @@
+% Abstract
+
+\thispagestyle{plain}
+\addtoctitleonly{Abstract}
+\vspace*{0.3cm}
+{\centering
+{\LARGE\bf ABSTRACT}\\[0.8cm]
+}
+
+\justify
+Wearable consumer and clinical devices provide a non-invasive, continuous modality for ambulatory sleep monitoring through physiological signals including photoplethysmography (PPG), triaxial accelerometry (ACC), electrodermal activity (EDA), and skin temperature. However, continuous multi-modal acquisition, filtering, systolic peak detection, and iterative feature extraction impose severe energy burdens on battery-constrained platforms. Conventional feature selection approaches typically assume independent feature costs, failing to account for physical embedded systems where derived features share common sensor front-ends, analog-to-digital converters, and shared preprocessing pipelines. Moreover, optimizing solely for epoch-level classification accuracy frequently compromises clinically critical night-level sleep architecture metrics, such as total sleep time (TST) and sleep efficiency (SE).
+
+To address these limitations, this project introduces an energy-aware, multi-objective feature selection framework tailored for wearable sleep architecture and quality prediction. The framework jointly formulates three objectives: sleep-stage classification loss based on Cohen's kappa, composite night-level sleep architecture error, and group-structured analytical per-night energy consumption where shared preprocessing costs are charged once per active group. In this preliminary feasibility study, the research foundation and methodology were established using the multi-sensor clinical DREAMT dataset across 100 participants (80,147 valid sleep epochs). Preliminary baseline benchmarking under strict subject-grouped stratified evaluation with zero data leakage demonstrates that performance is non-monotonic: while full 40-feature configurations suffered from collinear redundancy, a compact 4-feature subset selected at a 10\% nominal energy budget achieved positive staging agreement ($\kappa = 0.0917$) and reduced TST error to 31.5 minutes. These findings validate the empirical energy trade-off and establish feasibility for full-scale Pareto optimization in subsequent implementation.

@@ -1,0 +1,343 @@
+# Feature Registry for Wearable Sleep Staging Pipeline
+# Every feature is mapped to sensor, group, preprocessing nodes, causal flag, and ops estimate.
+
+version: "1.0"
+sampling_rate_hz: 64
+epoch_seconds: 30
+epoch_samples: 1920
+
+features:
+  # ----------------------------------------------------
+  # PPG / BVP Features (Pulse Rate, HRV/PRV, SQI, Morphology)
+  # ----------------------------------------------------
+  ppg_hr_mean:
+    sensor: PPG
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 5000
+    description: "Mean heart rate in bpm derived from detected systolic peaks"
+
+  ppg_hr_std:
+    sensor: PPG
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 5000
+    description: "Standard deviation of heart rate within the epoch"
+
+  ppg_ibi_mean:
+    sensor: PPG
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 4000
+    description: "Mean inter-beat interval in milliseconds"
+
+  ppg_ibi_std:
+    sensor: PPG
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 4000
+    description: "Standard deviation of inter-beat intervals (SDNN equivalent)"
+
+  ppg_rmssd:
+    sensor: PPG
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 4500
+    description: "Root mean square of successive differences of IBIs"
+
+  ppg_pnn50:
+    sensor: PPG
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 4000
+    description: "Percentage of successive IBI differences exceeding 50 ms"
+
+  ppg_vlf_power:
+    sensor: PPG
+    group: frequency_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 15000
+    description: "Spectral power in very-low-frequency band (0.01 - 0.04 Hz)"
+
+  ppg_lf_power:
+    sensor: PPG
+    group: frequency_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 15000
+    description: "Spectral power in low-frequency band (0.04 - 0.15 Hz)"
+
+  ppg_hf_power:
+    sensor: PPG
+    group: frequency_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 15000
+    description: "Spectral power in high-frequency band (0.15 - 0.40 Hz)"
+
+  ppg_lf_hf_ratio:
+    sensor: PPG
+    group: frequency_domain
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 16000
+    description: "Ratio of LF to HF spectral power (sympathovagal balance proxy)"
+
+  ppg_sd1:
+    sensor: PPG
+    group: nonlinear
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 6000
+    description: "Poincare plot short-term variability descriptor SD1"
+
+  ppg_sd2:
+    sensor: PPG
+    group: nonlinear
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 6000
+    description: "Poincare plot long-term variability descriptor SD2"
+
+  ppg_sd_ratio:
+    sensor: PPG
+    group: nonlinear
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 6500
+    description: "Ratio of SD1 to SD2"
+
+  ppg_sample_entropy:
+    sensor: PPG
+    group: nonlinear
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 25000
+    description: "Sample entropy of normalized pulse interval time series"
+
+  ppg_snr:
+    sensor: PPG
+    group: sqi
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 12000
+    description: "Signal-to-noise ratio in 0.5-3.5 Hz band vs high-frequency residual"
+
+  ppg_skewness:
+    sensor: PPG
+    group: sqi
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 5000
+    description: "Skewness of filtered BVP waveform within epoch"
+
+  ppg_kurtosis:
+    sensor: PPG
+    group: sqi
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 5000
+    description: "Kurtosis of filtered BVP waveform within epoch"
+
+  ppg_perfusion_index:
+    sensor: PPG
+    group: morphology
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 7000
+    description: "Ratio of pulsatile AC component to static DC baseline"
+
+  ppg_amplitude_mean:
+    sensor: PPG
+    group: morphology
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 6000
+    description: "Mean peak-to-trough pulse amplitude"
+
+  ppg_amplitude_std:
+    sensor: PPG
+    group: morphology
+    preprocessing_nodes: [bandpass_filter, peak_detection]
+    causal_ok: true
+    ops_estimate: 6000
+    description: "Standard deviation of pulse amplitudes"
+
+  # ----------------------------------------------------
+  # Accelerometer Features (Motion, Actigraphy, Posture)
+  # ----------------------------------------------------
+  acc_mag_mean:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 6000
+    description: "Mean acceleration vector magnitude sqrt(x^2 + y^2 + z^2)"
+
+  acc_mag_std:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 6000
+    description: "Standard deviation of acceleration magnitude"
+
+  acc_mag_max:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 4000
+    description: "Maximum acceleration magnitude within epoch"
+
+  acc_mag_mad:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 7000
+    description: "Median absolute deviation of acceleration magnitude"
+
+  acc_enmo_mean:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [activity_count]
+    causal_ok: true
+    ops_estimate: 7000
+    description: "Mean Euclidean Norm Minus One (calibrated dynamic acceleration)"
+
+  acc_activity_count:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [activity_count]
+    causal_ok: true
+    ops_estimate: 6000
+    description: "Integral of dynamic acceleration exceeding movement threshold"
+
+  acc_zero_crossings:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 5000
+    description: "Zero crossing rate of mean-subtracted acceleration magnitude"
+
+  acc_pitch_mean:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 8000
+    description: "Mean pitch tilt angle atan2(x, sqrt(y^2 + z^2))"
+
+  acc_roll_mean:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 8000
+    description: "Mean roll tilt angle atan2(y, z)"
+
+  acc_posture_changes:
+    sensor: ACC
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 9000
+    description: "Count of significant orientation changes (>15 degrees) in epoch"
+
+  acc_dominant_freq:
+    sensor: ACC
+    group: frequency_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 15000
+    description: "Dominant frequency peak in acceleration magnitude spectrum"
+
+  acc_spectral_entropy:
+    sensor: ACC
+    group: frequency_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 18000
+    description: "Normalized Shannon entropy of acceleration power spectrum"
+
+  # ----------------------------------------------------
+  # Electrodermal Activity (EDA) Features
+  # ----------------------------------------------------
+  eda_mean:
+    sensor: EDA
+    group: time_domain
+    preprocessing_nodes: [resampling]
+    causal_ok: true
+    ops_estimate: 2000
+    description: "Mean skin conductance level in microSiemens"
+
+  eda_std:
+    sensor: EDA
+    group: time_domain
+    preprocessing_nodes: [resampling]
+    causal_ok: true
+    ops_estimate: 2000
+    description: "Standard deviation of skin conductance"
+
+  eda_slope:
+    sensor: EDA
+    group: time_domain
+    preprocessing_nodes: [resampling]
+    causal_ok: true
+    ops_estimate: 3500
+    description: "Linear trend / slope of tonic skin conductance over the epoch"
+
+  eda_scr_peaks:
+    sensor: EDA
+    group: time_domain
+    preprocessing_nodes: [resampling, bandpass_filter]
+    causal_ok: true
+    ops_estimate: 6000
+    description: "Number of phasic skin conductance response (SCR) transient peaks"
+
+  # ----------------------------------------------------
+  # Skin Temperature (TEMP) Features
+  # ----------------------------------------------------
+  temp_mean:
+    sensor: TEMP
+    group: time_domain
+    preprocessing_nodes: [resampling]
+    causal_ok: true
+    ops_estimate: 2000
+    description: "Mean skin temperature in degrees Celsius"
+
+  temp_std:
+    sensor: TEMP
+    group: time_domain
+    preprocessing_nodes: [resampling]
+    causal_ok: true
+    ops_estimate: 2000
+    description: "Standard deviation of skin temperature"
+
+  temp_slope:
+    sensor: TEMP
+    group: time_domain
+    preprocessing_nodes: [resampling]
+    causal_ok: true
+    ops_estimate: 3500
+    description: "Linear rate of temperature change (cooling / warming rate)"
+
+  # ----------------------------------------------------
+  # Cross-modal Features
+  # ----------------------------------------------------
+  cross_acc_bvp_corr:
+    sensor: CROSS
+    group: time_domain
+    preprocessing_nodes: [bandpass_filter]
+    causal_ok: true
+    ops_estimate: 8000
+    description: "Pearson correlation between ACC magnitude and BVP envelope (motion artifact proxy)"

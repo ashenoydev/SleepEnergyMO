@@ -1,0 +1,115 @@
+% Report Template for M.Tech Stage 1 Project Report
+% Department of Computer Engineering & Information Technology
+% Veermata Jijabai Technological Institute (VJTI), Mumbai
+
+\documentclass[12pt]{report}
+
+% Essential packages
+\usepackage{hyperref}
+\usepackage{graphicx}
+\graphicspath{{images/}{./}}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{ragged2e}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{chngcntr}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Numbering per chapter
+\counterwithin{table}{chapter}
+\counterwithin{figure}{chapter}
+
+% Page Geometry matching institute guidelines
+\geometry{verbose,a4paper,tmargin=25mm,bmargin=25mm,lmargin=30mm,rmargin=20mm,headheight=16pt}
+
+% Chapter Header Formatting
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\centering}
+  {\chaptertitlename\ \thechapter}{16pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+
+% Header and Footer definition
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small Energy-Aware Feature Selection for Wearable Sleep Staging}
+\lfoot{\small Veermata Jijabai Technological Institute}
+\rfoot{\small\thepage}
+\renewcommand{\footrulewidth}{0.6pt}
+\renewcommand{\headrulewidth}{1.0pt}
+
+% TOC depth: Chapters and Sections only (clean 1-page TOC)
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+% Command to add frontmatter titles to TOC without page numbers
+\newcommand{\addtoctitleonly}[1]{%
+  \addtocontents{toc}{\protect\contentsline{chapter}{#1}{}{}}%
+}
+
+% Hyperref configuration
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue,
+    urlcolor=blue,
+    pdfauthor={Adithya Shenoy},
+    pdftitle={Energy-Aware Multi-Objective Feature Selection for Wearable-Based Sleep Architecture and Quality Prediction}
+}
+
+\begin{document}
+
+% Title Page
+\pagestyle{plain}
+\include{1Title}
+
+% Frontmatter with Roman numerals
+\pagenumbering{roman}
+\include{2Approval}
+\include{3Declaration}
+
+% Abstract (compact, single page)
+\include{Abstract}
+
+% Table of Contents
+\tableofcontents
+
+% List of Tables
+\clearpage
+\addtoctitleonly{List of Tables}
+\listoftables
+
+% List of Figures
+\clearpage
+\addtoctitleonly{List of Figures}
+\listoffigures
+
+% Main Content with Arabic numerals
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\include{Chapter1Introduction}
+\include{Chapter2LiteratureSurvey}
+\include{Chapter3Problem}
+\include{Chapter4Methodology}
+\include{Chapter5ResultandDiscussion}
+\include{Chapter6Conclusion}
+
+% References (at the very end of the report)
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{ieeetr}
+\renewcommand\bibname{References}
+\bibliography{0Synopsis.bib}
+
+% Appendix: Predicted Timeline Chart
+\clearpage
+\addcontentsline{toc}{chapter}{Appendix: Predicted Timeline Chart}
+\include{appendixA}
+
+\end{document}

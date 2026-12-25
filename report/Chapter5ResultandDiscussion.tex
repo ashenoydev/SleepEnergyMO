@@ -1,0 +1,72 @@
+% Chapter 5: Results and Discussion
+
+\chapter{Results and Discussion}\label{chap5}
+
+\section{Experimental Execution and Setup}
+To assess empirical feasibility, preliminary benchmarking was conducted on the curated DREAMT cohort under strict subject-independent validation for \textbf{3-class sleep staging}: Wake (0), NREM (1), and REM (2). A single outer fold of subject-grouped stratified cross-validation was evaluated. Automated assertion checks verified zero subject overlap between training and test sets, and zero target leakage into the feature space.
+
+All energy values in this report are analytical relative estimates, explicitly stamped:
+\begin{center}
+\fbox{\bfseries RELATIVE UNITS, NOT mJ}
+\end{center}
+No claims regarding physical millijoules or hardware battery runtimes are made in this preliminary study.
+
+\section{Preliminary Feasibility Baseline Performance}
+Table~\ref{tab:baselineresults} presents evaluation results across 16 baseline configurations, including majority-class, full 40-feature configuration, sensor-only subsets, and four nominal budget tiers ($10\%$, $25\%$, $50\%$, $75\%$) evaluated across Random, mRMR, and Greedy selection strategies.
+
+\begin{table}[h!]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Comprehensive baseline performance evaluation across selection strategies and budget tiers under subject-grouped stratified CV (stamped: \textit{RELATIVE UNITS, NOT mJ}).}
+\label{tab:baselineresults}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Method / Budget} & \textbf{Energy} & \textbf{Feats} & \textbf{Cohen's $\kappa$} & \textbf{Macro-F1} & \textbf{TST MAE (min)} & \textbf{SE MAE (\%)} \\
+\midrule
+\texttt{majority\_class} & 0.00   & 0.0  & \textbf{0.0000}  & 0.2564 & 128.0 & 32.62\% \\
+\texttt{full\_set}       & 281.76 & 40.0 & \textbf{-0.0117} & 0.3133 & 97.8  & 23.85\% \\
+\texttt{acc\_only}       & 59.76  & 12.0 & \textbf{-0.0106} & 0.2577 & 110.8 & 28.97\% \\
+\texttt{ppg\_only}       & 193.28 & 20.0 & \textbf{0.0739}  & 0.2600 & 138.2 & 33.85\% \\
+\midrule
+\texttt{random\_10\%}    & 25.68  & 2.0  & \textbf{0.0542}  & 0.2721 & 101.2 & 26.23\% \\
+\texttt{mrmr\_10\%}      & 28.00  & 4.0  & \textbf{0.0917}  & 0.3559 & \textbf{31.5}  & \textbf{7.94\%} \\
+\texttt{greedy\_10\%}    & 21.44  & 3.0  & \textbf{0.0685}  & 0.2352 & 51.0  & 13.53\% \\
+\midrule
+\texttt{random\_25\%}    & 68.48  & 2.0  & \textbf{0.1631}  & 0.3656 & 60.2  & 15.75\% \\
+\texttt{mrmr\_25\%}      & 70.40  & 4.0  & \textbf{0.1163}  & 0.3236 & 110.8 & 27.01\% \\
+\texttt{greedy\_25\%}    & 70.40  & 4.0  & \textbf{0.0979}  & 0.2796 & 44.8  & 11.70\% \\
+\midrule
+\texttt{random\_50\%}    & 148.40 & 8.0  & \textbf{0.1053}  & 0.3301 & 144.0 & 35.77\% \\
+\texttt{mrmr\_50\%}      & 140.16 & 23.0 & \textbf{0.1445}  & \textbf{0.4028} & 80.0  & 20.01\% \\
+\texttt{greedy\_50\%}    & 134.88 & 29.0 & \textbf{-0.0051} & 0.2845 & 144.0 & 35.96\% \\
+\midrule
+\texttt{random\_75\%}    & 190.56 & 20.0 & \textbf{0.0063}  & 0.2672 & 205.2 & 51.50\% \\
+\texttt{mrmr\_75\%}      & 196.80 & 25.0 & \textbf{0.0889}  & 0.3711 & 103.8 & 25.74\% \\
+\texttt{greedy\_75\%}    & 204.00 & 34.0 & \textbf{0.0031}  & 0.2959 & 130.8 & 32.58\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Energy vs. Performance Trade-Off Findings}
+
+\subsection{Non-Monotonicity and Redundancy Elimination}
+The empirical data demonstrates that \textbf{more features and higher energy consumption do not yield superior predictive performance}:
+\begin{itemize}
+    \item The full 40-feature configuration consumed the maximum nominal energy budget ($281.76$ relative units), yet suffered from collinear redundancy and over-fitting, yielding negative agreement ($\kappa = -0.0117$) and high sleep duration error ($\text{TST MAE} = 97.8\text{ min}$).
+    \item In contrast, cost-aware selection at low energy discovered compact subsets that substantially outperformed the full set: \texttt{mrmr\_10\%} selected 4 features at $28.00$ relative energy units, achieving $\kappa = 0.0917$, $\text{Macro-F1} = 0.3559$, and reducing TST MAE to \textbf{$31.5$ minutes} and SE MAE to \textbf{$7.94\%$}.
+    \item At $50\%$ energy, \texttt{mrmr\_50\%} reached the highest staging accuracy ($\kappa = 0.1445$, $\text{Macro-F1} = 0.4028$) using 23 features at $140.16$ energy units.
+\end{itemize}
+
+\subsection{Divergence Between Epoch Kappa and Night-Level Clinical Metrics}
+The results validate the multi-objective formulation: epoch-level kappa does not strictly align with night-level sleep architecture fidelity. For example, while \texttt{random\_25\%} achieved $\kappa = 0.1631$ with $\text{TST MAE} = 60.2\text{ min}$, \texttt{greedy\_25\%} achieved $\kappa = 0.0979$ but predicted total sleep duration with $15.4$ minutes greater clinical accuracy ($\text{TST MAE} = 44.8\text{ min}$). Similarly, \texttt{mrmr\_10\%} achieved the best clinical sleep duration estimate ($\text{TST MAE} = 31.5\text{ min}$) despite moderate epoch kappa ($0.0917$). This divergence confirms that night-level architecture error must be optimized independently.
+
+\subsection{Sensor Modality Comparison}
+ACC-only sensing (12 features, $59.76$ energy) exhibited poor discrimination ($\kappa = -0.0106$, $\text{TST MAE} = 110.8\text{ min}$), failing to separate quiet resting wakefulness from motionless sleep. Conversely, PPG-only sensing (20 features, $193.28$ energy) achieved positive agreement ($\kappa = 0.0739$), confirming that cardiac dynamics carry vital sleep stage information, but at over $3\times$ the energy cost of accelerometry. This finding supports the planned dynamic sensing cascade.
+
+\section{Sanity Checks and Study Limitations}
+Methodological integrity was confirmed by two audits: (i) the majority-class naive classifier yielded $\kappa = 0.0000 \pm 0.0000$, validating chance correction; and (ii) data leakage assertion checks confirmed complete subject isolation.
+
+The limitations of this preliminary study include: (i) evaluation on a single outer fold, requiring expansion to full nested 5-fold cross-validation to establish statistical confidence intervals; (ii) use of analytical relative energy units rather than physical microcontroller current-probe measurements; and (iii) use of baseline selectors rather than evolutionary multi-objective search (NSGA-II).

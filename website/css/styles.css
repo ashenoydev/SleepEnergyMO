@@ -1,0 +1,334 @@
+/* ==========================================================================
+   SleepEnergyMO Academic Design System
+   Minimalist, Publication-Grade Scholarly Layout (Distill / Tufte / IEEE Style)
+   Clean White / Warm Gray Background, Ink Charcoal Typography, Crisp Rules
+   ========================================================================== */
+
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f8fafc;
+  --bg-surface-subtle: #f1f5f9;
+  
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+  
+  --border-light: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-dark: #0f172a;
+
+  --accent-navy: #1e3a8a;
+  --accent-teal: #0f766e;
+  --accent-amber: #b45309;
+  --accent-crimson: #b91c1c;
+  --accent-slate: #334155;
+  
+  --font-serif: "Newsreader", "Charter", "Georgia", "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Academic Typography */
+h1, h2, h3, .academic-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Minimal Paper Cards */
+.paper-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1.5rem;
+  transition: border-color 0.15s ease;
+}
+
+.paper-card:hover {
+  border-color: var(--border-strong);
+}
+
+.surface-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+/* Minimalist Badges & Tags */
+.academic-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.725rem;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.academic-tag-accent {
+  background: #eff6ff;
+  color: var(--accent-navy);
+  border-color: #bfdbfe;
+}
+
+.academic-tag-warning {
+  background: #fffbeb;
+  color: var(--accent-amber);
+  border-color: #fde68a;
+}
+
+.academic-tag-danger {
+  background: #fef2f2;
+  color: var(--accent-crimson);
+  border-color: #fecaca;
+}
+
+.academic-tag-success {
+  background: #f0fdf4;
+  color: var(--accent-teal);
+  border-color: #bbf7d0;
+}
+
+/* Header & Nav */
+.academic-header {
+  border-bottom: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+.nav-anchor {
+  color: var(--text-muted);
+  font-size: 0.825rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.15s, background-color 0.15s;
+  white-space: nowrap;
+}
+
+.nav-anchor:hover, .nav-anchor.active {
+  color: var(--text-primary);
+  background: var(--bg-surface-subtle);
+}
+
+/* Buttons */
+.btn-academic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 5px;
+  font-size: 0.825rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition: all 0.15s;
+  text-decoration: none;
+}
+
+.btn-academic:hover {
+  background: var(--bg-surface);
+  border-color: var(--border-dark);
+}
+
+.btn-academic-dark {
+  background: var(--text-primary);
+  color: #ffffff;
+  border: 1px solid var(--text-primary);
+}
+
+.btn-academic-dark:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+}
+
+/* Academic Tables (Journal / Tufte Style) */
+.academic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.academic-table th {
+  border-top: 1.5px solid var(--border-dark);
+  border-bottom: 1.5px solid var(--border-dark);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.academic-table th.num-col, .academic-table td.num-col {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.academic-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.academic-table tfoot td {
+  border-top: 1.5px solid var(--border-dark);
+  border-bottom: 1.5px solid var(--border-dark);
+  font-weight: 600;
+}
+
+.academic-table tbody tr:hover {
+  background: var(--bg-surface);
+}
+
+.academic-table tr.row-highlight {
+  background: #f0fdf4;
+}
+
+.academic-table tr.row-highlight td {
+  color: var(--accent-teal);
+  font-weight: 600;
+}
+
+/* Math Block */
+.academic-math {
+  background: var(--bg-surface);
+  border-left: 2px solid var(--accent-navy);
+  padding: 12px 16px;
+  border-radius: 0 4px 4px 0;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+/* Feature Registry Minimal Grid */
+.feature-row {
+  border-bottom: 1px solid var(--border-light);
+  padding: 10px 0;
+  transition: background 0.15s;
+}
+
+.feature-row:hover {
+  background: var(--bg-surface);
+}
+
+/* Fullscreen Presentation Modal (Academic Slides) */
+.slide-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #ffffff;
+  display: none;
+  flex-direction: column;
+}
+
+.slide-modal.active {
+  display: flex;
+}
+
+.slide-paper {
+  width: 100%;
+  max-width: 960px;
+  margin: auto;
+  padding: 2.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Viva Voce Minimal Accordion */
+.academic-faq-item {
+  border-bottom: 1px solid var(--border-light);
+  padding: 14px 0;
+}
+
+.academic-faq-question {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.academic-faq-question:hover {
+  color: var(--accent-navy);
+}
+
+.academic-faq-answer {
+  display: none;
+  padding-top: 10px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.academic-faq-item.open .academic-faq-answer {
+  display: block;
+}
+
+.academic-faq-item.open .faq-caret {
+  transform: rotate(180deg);
+}
+
+/* Section Rule */
+.section-rule {
+  border: 0;
+  height: 1px;
+  background: var(--border-light);
+  margin: 3.5rem 0;
+}
+
+/* Clean Form Inputs */
+.academic-input {
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.825rem;
+  color: var(--text-primary);
+  outline: none;
+  font-family: var(--font-sans);
+}
+
+.academic-input:focus {
+  border-color: var(--text-primary);
+}

@@ -1,0 +1,190 @@
+{
+  "breakdowns": {
+    "acc": {
+      "active_features": [
+        "acc_mag_mean",
+        "acc_mag_std",
+        "acc_mag_max",
+        "acc_mag_mad",
+        "acc_enmo_mean",
+        "acc_activity_count",
+        "acc_zero_crossings",
+        "acc_pitch_mean",
+        "acc_roll_mean",
+        "acc_posture_changes",
+        "acc_dominant_freq",
+        "acc_spectral_entropy"
+      ],
+      "active_preproc_nodes": [
+        "activity_count",
+        "bandpass_filter"
+      ],
+      "active_sensors": [
+        "ACC"
+      ],
+      "feature_compute": 28.800000000000004,
+      "inference": 0.96,
+      "preprocessing": 28.799999999999997,
+      "sensing": 1.2,
+      "stamp": "RELATIVE UNITS, NOT mJ",
+      "total": 59.76
+    },
+    "eda": {
+      "active_features": [
+        "eda_mean",
+        "eda_std",
+        "eda_slope",
+        "eda_scr_peaks"
+      ],
+      "active_preproc_nodes": [
+        "bandpass_filter",
+        "resampling"
+      ],
+      "active_sensors": [
+        "EDA"
+      ],
+      "feature_compute": 3.84,
+      "inference": 0.96,
+      "preprocessing": 14.399999999999999,
+      "sensing": 2.4,
+      "stamp": "RELATIVE UNITS, NOT mJ",
+      "total": 21.599999999999998
+    },
+    "full": {
+      "active_features": [
+        "ppg_hr_mean",
+        "ppg_hr_std",
+        "ppg_ibi_mean",
+        "ppg_ibi_std",
+        "ppg_rmssd",
+        "ppg_pnn50",
+        "ppg_vlf_power",
+        "ppg_lf_power",
+        "ppg_hf_power",
+        "ppg_lf_hf_ratio",
+        "ppg_sd1",
+        "ppg_sd2",
+        "ppg_sd_ratio",
+        "ppg_sample_entropy",
+        "ppg_snr",
+        "ppg_skewness",
+        "ppg_kurtosis",
+        "ppg_perfusion_index",
+        "ppg_amplitude_mean",
+        "ppg_amplitude_std",
+        "acc_mag_mean",
+        "acc_mag_std",
+        "acc_mag_max",
+        "acc_mag_mad",
+        "acc_enmo_mean",
+        "acc_activity_count",
+        "acc_zero_crossings",
+        "acc_pitch_mean",
+        "acc_roll_mean",
+        "acc_posture_changes",
+        "acc_dominant_freq",
+        "acc_spectral_entropy",
+        "eda_mean",
+        "eda_std",
+        "eda_slope",
+        "eda_scr_peaks",
+        "temp_mean",
+        "temp_std",
+        "temp_slope",
+        "cross_acc_bvp_corr"
+      ],
+      "active_preproc_nodes": [
+        "activity_count",
+        "bandpass_filter",
+        "peak_detection",
+        "resampling"
+      ],
+      "active_sensors": [
+        "ACC",
+        "EDA",
+        "PPG",
+        "TEMP"
+      ],
+      "feature_compute": 163.20000000000007,
+      "inference": 0.96,
+      "preprocessing": 105.6,
+      "sensing": 12.0,
+      "stamp": "RELATIVE UNITS, NOT mJ",
+      "total": 281.76000000000005
+    },
+    "ppg": {
+      "active_features": [
+        "ppg_hr_mean",
+        "ppg_hr_std",
+        "ppg_ibi_mean",
+        "ppg_ibi_std",
+        "ppg_rmssd",
+        "ppg_pnn50",
+        "ppg_vlf_power",
+        "ppg_lf_power",
+        "ppg_hf_power",
+        "ppg_lf_hf_ratio",
+        "ppg_sd1",
+        "ppg_sd2",
+        "ppg_sd_ratio",
+        "ppg_sample_entropy",
+        "ppg_snr",
+        "ppg_skewness",
+        "ppg_kurtosis",
+        "ppg_perfusion_index",
+        "ppg_amplitude_mean",
+        "ppg_amplitude_std"
+      ],
+      "active_preproc_nodes": [
+        "bandpass_filter",
+        "peak_detection"
+      ],
+      "active_sensors": [
+        "PPG"
+      ],
+      "feature_compute": 126.71999999999997,
+      "inference": 0.96,
+      "preprocessing": 57.6,
+      "sensing": 8.0,
+      "stamp": "RELATIVE UNITS, NOT mJ",
+      "total": 193.27999999999997
+    },
+    "temp": {
+      "active_features": [
+        "temp_mean",
+        "temp_std",
+        "temp_slope"
+      ],
+      "active_preproc_nodes": [
+        "resampling"
+      ],
+      "active_sensors": [
+        "TEMP"
+      ],
+      "feature_compute": 2.88,
+      "inference": 0.96,
+      "preprocessing": 4.8,
+      "sensing": 0.4,
+      "stamp": "RELATIVE UNITS, NOT mJ",
+      "total": 9.04
+    }
+  },
+  "budgets": {
+    "10%": 28.176000000000005,
+    "25%": 70.44000000000001,
+    "50%": 140.88000000000002,
+    "75%": 211.32000000000005
+  },
+  "e_full": 281.76000000000005,
+  "figure_path": "/data/shenoy_workspace/Syncthing/Light_Outputs/SleepEnergyMO/figures/fig5_sensitivity.png",
+  "mc_results": {
+    "mean_spearman_rho": 0.9822441349223,
+    "min_spearman_rho": 0.9542724174938546,
+    "n_draws": 200,
+    "p05_spearman_rho": 0.9649151290420263,
+    "p95_spearman_rho": 0.9962705448079623,
+    "stamp": "RELATIVE UNITS, NOT mJ",
+    "std_spearman_rho": 0.00932520444652227
+  },
+  "report_path": "/data/shenoy_workspace/Syncthing/Light_Outputs/SleepEnergyMO/energy/energy_report.md"
+}

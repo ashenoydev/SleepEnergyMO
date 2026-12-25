@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sleepmo"
+version = "0.1.0"
+description = "Energy-Aware Multi-Objective Feature Selection for Wearable-Based Sleep Staging"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "lightgbm",
+    "pymoo",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "seaborn",
+    "pyyaml",
+    "python-dotenv",
+    "mlflow",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

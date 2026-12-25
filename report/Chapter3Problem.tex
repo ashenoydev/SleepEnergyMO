@@ -1,0 +1,42 @@
+% Chapter 3: Problem
+
+\chapter{Problem Formulation}\label{chap3}
+
+\section{Problem Statement}
+Wearable sleep staging systems face an inherent conflict between physiological measurement fidelity and device battery longevity. Monitoring the full spectrum of sleep architecture requires sensitive physiological modalities—such as optical photoplethysmography (PPG), galvanic electrodermal activity (EDA), and peripheral thermometry—alongside motion actigraphy. However, continuous multi-channel sampling, digital filtering, systolic peak detection, and feature computation drain wearable batteries rapidly, often requiring recharging every 24 to 48 hours.
+
+Conversely, aggressive feature pruning can catastrophically degrade predictive utility. Standard statistical feature selection methods evaluate features based purely on correlation with sleep stages, ignoring the physical operational cost of the underlying hardware sensors. A statistically optimal set may select features from four different sensors, forcing all analog front-ends, ADCs, and digital filters to remain active continuously. Furthermore, models optimizing purely for epoch-level classification loss often fail to capture clinically essential night-level sleep architecture metrics—such as total sleep time, sleep efficiency, wake after sleep onset, and deep slow-wave N3 percentage.
+
+Therefore, the central research problem is:
+\begin{quote}
+\it How can we formally select an optimal subset of wearable-derived physiological features and sensor modalities that simultaneously minimizes sleep-stage classification loss, preserves clinical night-level sleep architecture fidelity, and minimizes total system energy consumption under a realistic, group-structured hardware cost model?
+\end{quote}
+
+\section{Optimization Objectives}
+The feature selection task is formulated as a multi-objective optimization problem over a candidate pool of 40 multi-modal features, optimizing across three primary objectives:
+
+\begin{enumerate}
+    \item \textbf{Sleep-Stage Classification Loss ($O_1$):} Due to severe class imbalance (where light sleep N2 comprises $\approx 50\%$ and deep sleep N3 represents $<4\%$ of epochs), classification performance is measured using chance-corrected Cohen's kappa ($\kappa$). Minimizing $1 - \kappa$ ensures balanced stage discrimination, supplemented by Macro-averaged F1 score to track stage-specific sensitivity.
+    \item \textbf{Night-Level Sleep Architecture Error ($O_2$):} Sleep medicine clinicians evaluate diagnostic criteria aggregated across an entire night recording rather than isolated 30-second epochs. This objective minimizes the composite mean absolute error across six clinical targets: Total Sleep Time (TST), Sleep Efficiency (SE), Sleep Onset Latency (SOL), Wake After Sleep Onset (WASO), REM sleep percentage, and slow-wave deep sleep N3 percentage, normalized by cohort standard deviations.
+    \item \textbf{Group-Structured Analytical Energy Model ($O_3$):} Total system energy consumption per night is evaluated through an analytical model reflecting hardware dependencies. Costs are decomposed into physical sensor front-end acquisition, shared digital preprocessing nodes (filtering, peak detection, interval cleaning, and FFT—charged exactly once per active group), marginal feature extraction, and hardware state transition penalties.
+\end{enumerate}
+
+\section{Research Questions and Hypotheses}
+This feasibility investigation is guided by the following primary research question:
+\begin{quote}
+\textbf{Research Question 1 (RQ1):} \textit{Does an empirical energy-performance trade-off exist in wearable sleep staging data, and do structured feature selectors discover subsets that achieve superior staging accuracy and lower night-level errors compared to standard full-feature configurations at comparable or lower nominal energy?}
+\end{quote}
+
+The research programme evaluates two formal hypotheses:
+\begin{itemize}
+    \item \textbf{Null Hypothesis ($H_0$):} At matched estimated energy budgets, feature subsets selected by the multi-objective framework do not consistently improve sleep-stage classification quality or night-level sleep architecture accuracy over standard baseline selectors.
+    \item \textbf{Alternative Hypothesis ($H_1$):} At matched estimated energy budgets, the proposed multi-objective optimization framework identifies feature subsets that consistently improve sleep-stage classification quality and clinical sleep architecture accuracy over standard baselines under subject-independent evaluation, establishing a reproducible Pareto frontier.
+\end{itemize}
+
+\section{Physical Operating Constraints}
+The system formulation incorporates three real-world embedded sensing constraints:
+\begin{itemize}
+    \item \textbf{Optical Warm-Up Latency ($T_{\text{warm}}$):} Optical reflective PPG sensors require $10$--$15$ seconds upon activation for LED thermal stabilization, photodiode DC bias settling, and Automatic Gain Control convergence.
+    \item \textbf{Minimum Dwell Time ($T_{\text{min\_on}}$):} When sensors are dynamically activated, they must remain powered for a minimum duration (e.g., 5 minutes) to prevent high-frequency state chattering and switching energy loss.
+    \item \textbf{Signal Quality Index (SQI) Fallback:} Epochs where motion artifacts degrade PPG signal quality below acceptable thresholds trigger automatic fallback to accelerometer-only inference.
+\end{itemize}

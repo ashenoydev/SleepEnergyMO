@@ -1,0 +1,67 @@
+experiment:
+  name: feasibility_dreamt
+  seed: 42
+  test_mode: false
+
+data:
+  dataset: dreamt
+  sampling_rate: null  # determined by inspection
+  label_map:  # PENDING: fill after inspection
+    W: 0
+    N1: 1
+    N2: 2
+    N3: 3
+    REM: 4
+  epoch_seconds: 30
+
+resources:
+  max_workers: 16
+  omp_num_threads: 16
+  mkl_num_threads: 16
+  gpu_vram_fraction: 0.85
+  gpu_vram_gb: 10
+
+time_budget_hours:
+  inspect: 0.25
+  ingest: 0.75
+  features: 0.75
+  benchmark: 0.25
+  energy: 0.25
+  baselines: 0.5
+  search: 3.0
+  report: 0.25
+  total: 8.0
+
+cv:
+  n_outer_folds: 5
+  n_inner_folds: 3
+  n_seeds: 1
+  # subsample_fraction: PENDING (set by benchmark)
+
+search:
+  algorithm: NSGA-II
+  # population_size: PENDING (set by benchmark)
+  # n_generations: PENDING (set by benchmark)
+  objectives:
+    - 1_minus_kappa
+    - energy_night
+  n_search_seeds: 1
+
+metrics:
+  primary: cohens_kappa
+  secondary:
+    - macro_f1
+    - per_class_f1
+  night_metrics:
+    - TST
+    - SE
+    - SOL
+    - WASO
+  significance_alpha: 0.05
+  correction: holm
+
+energy:
+  config_file: configs/energy/relative_units.yaml
+  night_hours: 8  # ASSUMPTION
+  evidence_tier: ANALYTICAL_ESTIMATE
+  unit_system: RELATIVE
