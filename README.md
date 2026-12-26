@@ -2,9 +2,6 @@
 
 **Energy-Aware Multi-Objective Feature Selection for Wearable-Based Sleep Architecture and Quality Prediction**
 
-*M.Tech Thesis Project — Department of Computer Engineering & Information Technology, Veermata Jijabai Technological Institute (VJTI), Mumbai*  
-*Author: Adithya Shenoy | Supervisor: Prof. Sandip T. Shingade*
-
 ---
 
 ## Overview
